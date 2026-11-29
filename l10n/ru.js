@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Конечная точка отозвана.",
 	"All events" : "Все события",
 	"Disabled" : "Отключено",
-	"Test" : "Тест"
+	"Test" : "Тест",
+	"Sunday" : "воскресенье",
+	"Monday" : "понедельник",
+	"Tuesday" : "вторник",
+	"Wednesday" : "среда",
+	"Thursday" : "четверг",
+	"Friday" : "пятница",
+	"Saturday" : "суббота"
 	}
 );

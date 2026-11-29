@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Endpoint revoked.",
 	"All events" : "All events",
 	"Disabled" : "Disabled",
-	"Test" : "Test"
+	"Test" : "Test",
+	"Sunday" : "Sunday",
+	"Monday" : "Monday",
+	"Tuesday" : "Tuesday",
+	"Wednesday" : "Wednesday",
+	"Thursday" : "Thursday",
+	"Friday" : "Friday",
+	"Saturday" : "Saturday"
 	}
 );

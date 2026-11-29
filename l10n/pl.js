@@ -1431,7 +1431,7 @@ OC.L10N.register(
 	"This will update %1$s and %2$s — nothing is deleted." : "Spowoduje to aktualizację %1$s i %2$s — nic nie zostanie usunięte.",
 	"This will update %d settings and %d rows — nothing is deleted." : "Spowoduje to aktualizację %d ustawień i %d wierszy — nic nie zostanie usunięte.",
 	"Three steps: pick the day, choose who works and where, then enter shift times. People on approved leave are not listed for that day." : "Trzy kroki: wybierz dzień, kto i gdzie pracuje, a następnie wprowadź godziny zmian. Osoby przebywające na zatwierdzonym urlopie nie są wpisywane na ten dzień.",
-	"Thu" : "cz",
+	"Thu" : "czw",
 	"Tick locations to restrict. Leave all unticked for every location (legacy)." : "Zaznacz lokalizacje, które chcesz ograniczyć. Pozostaw wszystko niezaznaczone dla każdej lokalizacji (starsza wersja).",
 	"Time" : "Godzina",
 	"Time format" : "Format czasu",
@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Punkt końcowy unieważniony.",
 	"All events" : "Wszystkie zdarzenia",
 	"Disabled" : "Wyłączony",
-	"Test" : "Testuj"
+	"Test" : "Testuj",
+	"Sunday" : "niedziela",
+	"Monday" : "poniedziałek",
+	"Tuesday" : "wtorek",
+	"Wednesday" : "środa",
+	"Thursday" : "czwartek",
+	"Friday" : "piątek",
+	"Saturday" : "sobota"
 	}
 );

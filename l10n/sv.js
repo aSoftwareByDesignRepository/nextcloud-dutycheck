@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Slutpunkt återkallad.",
 	"All events" : "Alla händelser",
 	"Disabled" : "Inaktiverad",
-	"Test" : "Testa"
+	"Test" : "Testa",
+	"Sunday" : "söndag",
+	"Monday" : "måndag",
+	"Tuesday" : "tisdag",
+	"Wednesday" : "onsdag",
+	"Thursday" : "torsdag",
+	"Friday" : "fredag",
+	"Saturday" : "lördag"
 	}
 );

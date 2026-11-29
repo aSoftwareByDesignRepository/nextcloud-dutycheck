@@ -129,7 +129,16 @@ class LocaleFormatService
 			} catch (\Throwable) {
 			}
 		}
-		return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][$firstDayOfWeek];
+		$l10n = $this->l10nFactory->get(Application::APP_ID, $language !== '' ? $language : null);
+		return [
+			$l10n->t('Sunday'),
+			$l10n->t('Monday'),
+			$l10n->t('Tuesday'),
+			$l10n->t('Wednesday'),
+			$l10n->t('Thursday'),
+			$l10n->t('Friday'),
+			$l10n->t('Saturday'),
+		][$firstDayOfWeek];
 	}
 
 	/**

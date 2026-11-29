@@ -49,7 +49,7 @@ $dc_tokens = is_array($dc_state['tokens']) ? $dc_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="dc-table-wrap dc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="dc-agent-h">
-		<table class="dc-table dc-table--cards dc-agent-table" id="dc-agent-table">
+		<table class="dc-agent-table" id="dc-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $dc_tokens = is_array($dc_state['tokens']) ? $dc_state['tokens'] : [];
 		<h3 class="dc-agent-sub-h" id="dc-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="dc-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="dc-table-wrap dc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="dc-agent-webhooks-h">
-			<table class="dc-table dc-table--cards dc-agent-table" id="dc-agent-webhook-table">
+			<table class="dc-agent-table" id="dc-agent-webhook-table">
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>

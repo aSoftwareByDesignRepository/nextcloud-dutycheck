@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Uç nokta iptal edildi.",
 	"All events" : "Tüm olaylar",
 	"Disabled" : "Devre dışı",
-	"Test" : "Test"
+	"Test" : "Test",
+	"Sunday" : "Pazar",
+	"Monday" : "Pazartesi",
+	"Tuesday" : "Salı",
+	"Wednesday" : "Çarşamba",
+	"Thursday" : "Perşembe",
+	"Friday" : "Cuma",
+	"Saturday" : "Cumartesi"
 	}
 );

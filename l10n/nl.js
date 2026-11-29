@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "Eindpunt herroepen.",
 	"All events" : "Alle gebeurtenissen",
 	"Disabled" : "Uitgeschakeld",
-	"Test" : "Testen"
+	"Test" : "Testen",
+	"Sunday" : "zondag",
+	"Monday" : "maandag",
+	"Tuesday" : "dinsdag",
+	"Wednesday" : "woensdag",
+	"Thursday" : "donderdag",
+	"Friday" : "vrijdag",
+	"Saturday" : "zaterdag"
 	}
 );

@@ -1704,6 +1704,13 @@ OC.L10N.register(
 	"Endpoint revoked." : "端点已撤销。",
 	"All events" : "所有事件",
 	"Disabled" : "已禁用",
-	"Test" : "测试"
+	"Test" : "测试",
+	"Sunday" : "星期日",
+	"Monday" : "星期一",
+	"Tuesday" : "星期二",
+	"Wednesday" : "星期三",
+	"Thursday" : "星期四",
+	"Friday" : "星期五",
+	"Saturday" : "星期六"
 	}
 );
