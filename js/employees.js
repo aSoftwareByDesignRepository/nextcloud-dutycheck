@@ -370,7 +370,7 @@
 
 	async function save(payload, id) {
 		const isUpdate = Number.isInteger(id) && id > 0;
-		const url = isUpdate ? `/apps/dutycheck/api/employees/${id}` : '/apps/dutycheck/api/employees';
+		const url = isUpdate ? `/apps/dutycheck/api/employees/${id}` : '/apps/dutycheck/api/employees'; // urlgate:ok feeds Api.post (OC.generateUrl in common/api.js)
 		// POST for both create and update: some hosts block PUT before PHP runs.
 		await Api.post(url, payload);
 		await load();

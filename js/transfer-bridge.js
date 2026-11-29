@@ -28,7 +28,7 @@
 	}
 	function url(path) {
 		if (typeof path === 'string' && path.charAt(0) === '/' && path.indexOf('/apps/') !== 0) {
-			path = '/apps/dutycheck' + path;
+			path = '/apps/dutycheck' + path; // urlgate:ok inside url() normalizer — resolved via base.url/OC.generateUrl
 		}
 		if (base && typeof base.url === 'function') {
 			return base.url(path);

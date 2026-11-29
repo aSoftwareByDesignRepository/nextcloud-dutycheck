@@ -779,7 +779,7 @@
 			}
 			const endpoint = status === 'published'
 				? `/apps/dutycheck/api/periods/${id}/publish`
-				: (status === 'closed' ? `/apps/dutycheck/api/periods/${id}/close` : `/apps/dutycheck/api/periods/${id}/reopen`);
+				: (status === 'closed' ? `/apps/dutycheck/api/periods/${id}/close` : `/apps/dutycheck/api/periods/${id}/reopen`); // urlgate:ok feeds Api.post (OC.generateUrl in common/api.js)
 			await Api.post(endpoint, { reason });
 			await loadPeriods(Number(id));
 			Msg.announce(t('dutycheck', 'Period status updated.'));

@@ -10,7 +10,7 @@
 		throw new Error('DutyCheck components failed to load');
 	}
 
-	const API = '/apps/dutycheck/api/rotation-patterns';
+	const API = '/apps/dutycheck/api/rotation-patterns'; // urlgate:ok feeds Api.* (OC.generateUrl in common/api.js)
 	const DOW = [1, 2, 3, 4, 5, 6, 7];
 	const state = {
 		patterns: [],

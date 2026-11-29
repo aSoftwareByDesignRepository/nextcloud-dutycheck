@@ -181,7 +181,7 @@
 
 	async function save(payload, id) {
 		const isUpdate = Number.isInteger(id) && id > 0;
-		const url = isUpdate ? `/apps/dutycheck/api/locations/${id}` : '/apps/dutycheck/api/locations';
+		const url = isUpdate ? `/apps/dutycheck/api/locations/${id}` : '/apps/dutycheck/api/locations'; // urlgate:ok feeds Api.post (OC.generateUrl in common/api.js)
 		await Api.post(url, payload);
 		await load();
 		resetForm();
