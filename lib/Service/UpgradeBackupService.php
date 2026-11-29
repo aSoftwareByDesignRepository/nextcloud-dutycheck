@@ -411,14 +411,16 @@ class UpgradeBackupService
 	private function deleteSnapshotFolderIfExists(string $snapshotId): void
 	{
 		try {
-			$this->getSnapshotFolder($snapshotId)->delete();
+			$folder = $this->getSnapshotFolder($snapshotId);
+		} catch (\Throwable) {
+			return;
+		}
+		try {
+			$folder->delete();
 		} catch (\Throwable $e) {
-			// best-effort: pruning an old snapshot must never fail the
-			// backup/restore flow — a stale folder just lingers.
-			$this->logger->warning('DutyCheck: could not delete upgrade backup snapshot folder', [
-				'folder' => $snapshotId,
-				'exception' => $e,
-			]);
+			// best-effort: called from rollback paths — a leaked partial
+			// snapshot folder is preferable to masking the original failure.
+			$this->logger->warning('Failed to delete leftover upgrade backup snapshot folder.', ['exception' => $e]);
 		}
 	}
 
@@ -669,9 +671,9 @@ class UpgradeBackupService
 			$qb = $this->db->getQueryBuilder();
 			$qb->insert($table);
 			foreach ($row as $column => $value) {
-				// Generated columns (e.g. at_entries.live_user_id) are recomputed
-				// by the engine on insert — writing them explicitly is an SQL
-				// error (MySQL/MariaDB 1906, Postgres 42602-class).
+				// Generated columns are recomputed by the engine on insert —
+				// writing them explicitly is an SQL error (MySQL/MariaDB 1906,
+				// Postgres 42602-class).
 				if (isset($generatedColumns[(string)$column])) {
 					continue;
 				}
