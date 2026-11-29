@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Category deactivated — existing on-call duties keep their label." : "Kategori inaktiverad — befintliga beredskapstjänster behåller sin etikett.",
 	"Category deleted." : "Kategori borttagen.",
 	"Changing the cycle length needs the full week grid. Reload the pattern and save again." : "Att ändra cykellängden kräver hela veckorutnätet. Läs in mönstret igen och spara på nytt.",
-	"Check Partner" : "Check-partner",
+	"Check Partner" : "Check Partner",
 	"Check the category name and colour." : "Kontrollera kategorins namn och färg.",
 	"Check the label." : "Kontrollera etiketten.",
 	"Check your existing requests first, then send a new one. Your planner reviews every request." : "Granska befintliga begäranden först och skicka sedan en ny. Planeraren granskar varje begäran.",

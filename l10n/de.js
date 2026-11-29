@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Category deactivated — existing on-call duties keep their label." : "Kategorie deaktiviert — bestehende Rufbereitschaften behalten ihre Bezeichnung.",
 	"Category deleted." : "Kategorie gelöscht.",
 	"Changing the cycle length needs the full week grid. Reload the pattern and save again." : "Das Ändern der Zykluslänge braucht das vollständige Wochenraster. Muster neu laden und erneut speichern.",
-	"Check Partner" : "Partner-Check",
+	"Check Partner" : "Check Partner",
 	"Check the category name and colour." : "Prüfen Sie Name und Farbe der Kategorie.",
 	"Check the label." : "Prüfen Sie die Bezeichnung.",
 	"Check your existing requests first, then send a new one. Your planner reviews every request." : "Prüfen Sie zuerst Ihre bestehenden Anträge, dann reichen Sie bei Bedarf einen neuen ein. Ihre Planungsperson prüft jeden Antrag.",

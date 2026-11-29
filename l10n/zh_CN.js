@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Category deactivated — existing on-call duties keep their label." : "类别已停用——现有待命值班保留其标签。",
 	"Category deleted." : "类别已删除。",
 	"Changing the cycle length needs the full week grid. Reload the pattern and save again." : "更改周期长度需要完整的周网格。请重新加载模式并再次保存。",
-	"Check Partner" : "Check 合作伙伴",
+	"Check Partner" : "Check Partner",
 	"Check the category name and colour." : "请检查类别名称和颜色。",
 	"Check the label." : "请检查标签。",
 	"Check your existing requests first, then send a new one. Your planner reviews every request." : "先检查您的现有请求，再发新请求。排班员会审核每个请求。",

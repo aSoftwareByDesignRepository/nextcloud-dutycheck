@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Category deactivated — existing on-call duties keep their label." : "Categoria desativada — os sobreavisos existentes mantêm seu rótulo.",
 	"Category deleted." : "Categoria excluída.",
 	"Changing the cycle length needs the full week grid. Reload the pattern and save again." : "Alterar a duração do ciclo exige a grelha semanal completa. Recarregue o padrão e guarde novamente.",
-	"Check Partner" : "Parceiro Check",
+	"Check Partner" : "Check Partner",
 	"Check the category name and colour." : "Verifique o nome e a cor da categoria.",
 	"Check the label." : "Verifique a etiqueta.",
 	"Check your existing requests first, then send a new one. Your planner reviews every request." : "Verifique primeiro os seus pedidos existentes, depois envie um novo. O seu planeador revê cada pedido.",

@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Category deactivated — existing on-call duties keep their label." : "Categoría desactivada — las guardias existentes conservan su etiqueta.",
 	"Category deleted." : "Categoría eliminada.",
 	"Changing the cycle length needs the full week grid. Reload the pattern and save again." : "Cambiar la duración del ciclo necesita la cuadrícula semanal completa. Recargue el patrón y guarde de nuevo.",
-	"Check Partner" : "Comprobar socio",
+	"Check Partner" : "Check Partner",
 	"Check the category name and colour." : "Compruebe el nombre y el color de la categoría.",
 	"Check the label." : "Compruebe la etiqueta.",
 	"Check your existing requests first, then send a new one. Your planner reviews every request." : "Primero verifique sus solicitudes existentes y luego envíe una nueva. Su planificador revisa cada solicitud.",
