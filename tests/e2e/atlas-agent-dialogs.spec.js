@@ -46,6 +46,19 @@ function db(sql) {
 	).trim()
 }
 
+/**
+ * Idempotent fixture wipe: drop only THIS leg's own labels. A same-worker
+ * retry keeps RUN (module const) so the previous attempt's rows persist —
+ * re-minting would duplicate them and break toHaveCount(1). Deleting by
+ * exact label is race-free against sibling lanes sharing the atlas-%
+ * prefix (unlike a whole-prefix wipe).
+ * @param {string[]} labels
+ */
+function wipeLabels(labels) {
+	const list = labels.map((l) => `'${l}'`).join(',')
+	db(`DELETE FROM oc_dc_agent_tokens WHERE label IN (${list})`)
+}
+
 /** POST helper bound to the page's session requesttoken. */
 async function agentApi(page, method, path, body) {
 	const rt = await page.evaluate(() => window.OC?.requestToken || '')
@@ -209,6 +222,10 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 	})
 
 	test('first mint on empty state: 201 → secret dialog → reload shows row', async ({ page }) => {
+		// Idempotent under same-worker retry: the first attempt's own
+		// row would otherwise leave the table populated and the
+		// empty-state branch would be unreachable.
+		wipeLabels([`${RUN}-first`])
 		await login(page, credsFromEnv('ADMIN'))
 		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
 		await expect(page.locator('#dc-agent-empty')).toBeVisible()
@@ -247,10 +264,12 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		// columns (dc-vis-r60 must_fix). The .dc-agent-scope nowrap guard
 		// must keep every pill's min-content at its full label so lines
 		// break BETWEEN badges. Self-contained: mints its own token so a
-		// worker-restart retry (new RUN) never depends on earlier tests.
+		// worker-restart retry (new RUN) never depends on earlier tests;
+		// own-label wipe keeps it idempotent on a same-worker retry.
+		const label = `${RUN}-badges`
+		wipeLabels([label])
 		await login(page, credsFromEnv('ADMIN'))
 		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
-		const label = `${RUN}-badges`
 		const minted = await agentApi(page, 'POST', '/agent/v1/tokens', {
 			label,
 			preset: 'custom',
@@ -286,7 +305,10 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		// at desktop width the whole row — label, pills, and the Rotate/Revoke
 		// actions — must fit inside the wrap with no sideways scroll. This
 		// fixture mints four scope pills, the widest realistic row.
-		const wrap = page.locator('.dc-agent-tablewrap')
+		// The webhook endpoints table shares .dc-agent-tablewrap — pin the
+		// TOKEN wrap by its structural aria-labelledby id ref (locale-safe,
+		// not a text match) so strict mode never resolves two regions.
+		const wrap = page.locator('.dc-agent-tablewrap[aria-labelledby="dc-agent-h"]')
 		const fit = await wrap.evaluate((el) => ({
 			scrollWidth: el.scrollWidth,
 			clientWidth: el.clientWidth,
@@ -305,15 +327,20 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 	})
 
 	test('mint on populated table: row injected without reload', async ({ page }) => {
+		// Self-contained: the populated-table precondition is created by the
+		// leg itself, not by rows earlier tests left behind — a worker-restart
+		// retry regenerates RUN and beforeAll wipes atlas-%, so nothing would
+		// otherwise exist. Lone-long-label fixture: after rebuildTable the
+		// label span must ellipsize inside the capped cell rather than push
+		// badge+owner past the cell edge (dc-vis-r62 follow-up leg).
+		const longLabel = `${RUN}-${'longlabel'.repeat(8)}`
+		wipeLabels([longLabel, `${RUN}-second`])
 		await login(page, credsFromEnv('ADMIN'))
 		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
-		await expect(page.locator('#dc-agent-tbody')).toBeVisible()
-		// Lone-long-label fixture: after rebuildTable the label span must
-		// ellipsize inside the capped cell rather than push badge+owner past
-		// the cell edge (dc-vis-r62 follow-up leg).
-		const longLabel = `${RUN}-${'longlabel'.repeat(8)}`
 		const mintedLong = await agentApi(page, 'POST', '/agent/v1/tokens', { label: longLabel, preset: 'act' })
 		expect(mintedLong.status, 'long-label fixture mints').toBe(201)
+		await page.reload({ waitUntil: 'domcontentloaded' })
+		await expect(page.locator('#dc-agent-tbody')).toBeVisible()
 		await page.locator('#dc-agent-connect').click()
 		await page.locator('#dc-agent-label').fill(`${RUN}-second`)
 		const resp = page.waitForResponse((r) => r.url().includes('/agent/v1/tokens') && r.request().method() === 'POST')
@@ -336,9 +363,17 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 	})
 
 	test('revoke open→cancel keeps active row; confirm revokes durably', async ({ page }) => {
+		// Self-contained: mint the revoke fixture inside the leg — a
+		// worker-restart retry regenerates RUN and beforeAll wipes atlas-%,
+		// so a row minted by an earlier test is never there.
+		const label = `${RUN}-revoke`
+		wipeLabels([label])
 		await login(page, credsFromEnv('ADMIN'))
 		await page.goto(AGENT_URL, { waitUntil: 'domcontentloaded' })
-		const row = page.locator('#dc-agent-tbody tr', { hasText: `${RUN}-first` })
+		const minted = await agentApi(page, 'POST', '/agent/v1/tokens', { label, preset: 'act' })
+		expect(minted.status, 'revoke fixture mints').toBe(201)
+		await page.reload({ waitUntil: 'domcontentloaded' })
+		const row = page.locator('#dc-agent-tbody tr', { hasText: label })
 		await expect(row).toHaveCount(1)
 		const tokenId = await row.getAttribute('data-token-id')
 		expect(tokenId).toBeTruthy()
@@ -347,7 +382,7 @@ test.describe('agent-auth settings surface — executed dialog legs', () => {
 		await row.locator('.dc-agent-revoke').click()
 		const dlg = page.locator('#dc-agent-revoke-dialog')
 		await expect(dlg).toBeVisible()
-		await expect(dlg.locator('#dc-agent-revoke-text')).toContainText(`${RUN}-first`)
+		await expect(dlg.locator('#dc-agent-revoke-text')).toContainText(label)
 		await expect(dlg.locator('#dc-agent-revoke-confirm')).toHaveClass(/dc-btn--danger/)
 		await craftShot(page, 'revoke-dialog')
 		await page.locator('#dc-agent-revoke-cancel').click()
