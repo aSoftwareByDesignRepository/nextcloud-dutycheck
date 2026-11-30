@@ -5,6 +5,13 @@
  * dlg-publish-readiness-cancel-thin, dlg-add-assignment-cancel-thin.
  * POLICY ≥3.5.10 — shipping dialog inventory + open craft PNGs
  * (dlg-inventory-incomplete-shipping-modals, dc-vis-destructive-dialogs-open-craft-missing).
+ *
+ * shared-state-safe: every /api/admin/* touch in this spec is a page.route
+ * interception answered with route.fulfill — no admin call reaches the
+ * server. The only real writes are entity-scoped creates under /api/
+ * (assignments, rotation patterns, /my/swaps self-service) against
+ * fixture data this spec owns; no org settings/flags/theming surface is
+ * mutated.
  */
 import { test, expect } from '@playwright/test'
 import { mkdirSync } from 'fs'

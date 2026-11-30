@@ -3,6 +3,10 @@
  * Conflict thresholds UX: state-driven freeze callout (Apply only when outdated)
  * + axe on settings/conflicts. Uses API route mocks so every state is covered
  * without depending on live period data.
+ *
+ * shared-state-safe: the only /api/admin/* surface (conflict-policy) is
+ * intercepted with route.fulfill for both GET and POST — no org-policy
+ * write reaches the server; the spec mutates no shared state at all.
  */
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
