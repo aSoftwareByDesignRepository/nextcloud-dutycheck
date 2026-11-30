@@ -127,12 +127,12 @@ HELP
 
 		if (!$this->appManager->isEnabledForUser('sbdlicenseops')) {
 			throw new MobileDemoSeedException(
-				'Enable sbdlicenseops and configure the vendor signing key, or pass --license-key=DTY2....',
+				'Enable sbdlicenseops and configure the vendor signing key, or pass --license-key=DTY2....', // l10n-ok — occ demo-seed console output, admin-facing only
 			);
 		}
 
 		if (!class_exists(\OCA\SbdLicenseOps\Service\LicenseKeyGeneratorService::class)) {
-			throw new MobileDemoSeedException('sbdlicenseops is enabled but LicenseKeyGeneratorService is unavailable.');
+			throw new MobileDemoSeedException('sbdlicenseops is enabled but LicenseKeyGeneratorService is unavailable.'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 
 		$this->appManager->loadApp('sbdlicenseops');
@@ -147,7 +147,7 @@ HELP
 		);
 		$wire = trim((string) ($out['wireKey'] ?? ''));
 		if ($wire === '' || !str_starts_with($wire, 'DTY2.')) {
-			throw new MobileDemoSeedException('sbdlicenseops did not return a DTY2 wire key. Check sbd_signing_key_path.');
+			throw new MobileDemoSeedException('sbdlicenseops did not return a DTY2 wire key. Check sbd_signing_key_path.'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 		return $wire;
 	}

@@ -32,13 +32,13 @@ final class MobileDemoSeedService
 		$wireKey = trim((string) $options->licenseWireKey);
 		if ($wireKey === '') {
 			throw new MobileDemoSeedException(
-				'DTY2 license wire key is required. Mint one via sbdlicenseops or pass --license-key.',
+				'DTY2 license wire key is required. Mint one via sbdlicenseops or pass --license-key.', // l10n-ok — occ demo-seed console output, admin-facing only
 			);
 		}
 
 		$admin = $this->userManager->get($options->adminUserId);
 		if ($admin === null) {
-			throw new MobileDemoSeedException('Admin user "' . $options->adminUserId . '" does not exist.');
+			throw new MobileDemoSeedException('Admin user "' . $options->adminUserId . '" does not exist.'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 		$this->userSession->setUser($admin);
 
@@ -96,7 +96,7 @@ final class MobileDemoSeedService
 			return;
 		}
 		if (!$this->userManager->createUser($uid, $password)) {
-			throw new MobileDemoSeedException('Could not create Nextcloud user "' . $uid . '".');
+			throw new MobileDemoSeedException('Could not create Nextcloud user "' . $uid . '".'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 	}
 
@@ -118,10 +118,10 @@ final class MobileDemoSeedService
 					if ($this->license->isUserSeated($employeeUid)) {
 						return true;
 					}
-					throw new MobileDemoSeedException('Could not assign mobile seat: ' . $retry->getMessage(), 0, $retry);
+					throw new MobileDemoSeedException('Could not assign mobile seat: ' . $retry->getMessage(), 0, $retry); // l10n-ok — occ demo-seed console output, admin-facing only
 				}
 			}
-			throw new MobileDemoSeedException('Could not assign mobile seat: ' . $e->getMessage(), 0, $e);
+			throw new MobileDemoSeedException('Could not assign mobile seat: ' . $e->getMessage(), 0, $e); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 	}
 
@@ -182,7 +182,7 @@ final class MobileDemoSeedService
 
 		$created = $this->findEmployeeIdByLinkedUser($options->employeeUserId, $options->adminUserId);
 		if ($created === null) {
-			throw new MobileDemoSeedException('Employee catalog row missing after create.');
+			throw new MobileDemoSeedException('Employee catalog row missing after create.'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 		return $created;
 	}
@@ -224,7 +224,7 @@ final class MobileDemoSeedService
 			}
 		}
 
-		throw new MobileDemoSeedException('Location catalog row missing after create.');
+		throw new MobileDemoSeedException('Location catalog row missing after create.'); // l10n-ok — occ demo-seed console output, admin-facing only
 	}
 
 	/**
@@ -277,7 +277,7 @@ final class MobileDemoSeedService
 		}
 
 		if ($periodId === null || $periodId <= 0) {
-			throw new MobileDemoSeedException('Could not create or find a demo period covering today.');
+			throw new MobileDemoSeedException('Could not create or find a demo period covering today.'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 
 		return [$periodId, $status];
@@ -302,7 +302,7 @@ final class MobileDemoSeedService
 				$status = (string) ($updated['status'] ?? 'published');
 			} catch (Throwable $e) {
 				throw new MobileDemoSeedException(
-					'Demo period exists but could not be published: ' . $e->getMessage(),
+					'Demo period exists but could not be published: ' . $e->getMessage(), // l10n-ok — occ demo-seed console output, admin-facing only
 					0,
 					$e,
 				);
@@ -310,7 +310,7 @@ final class MobileDemoSeedService
 		}
 
 		if ($status !== 'published' && $status !== 'closed') {
-			throw new MobileDemoSeedException('Demo period must be published for mobile roster (status=' . $status . ').');
+			throw new MobileDemoSeedException('Demo period must be published for mobile roster (status=' . $status . ').'); // l10n-ok — occ demo-seed console output, admin-facing only
 		}
 
 		return $status;
@@ -343,7 +343,7 @@ final class MobileDemoSeedService
 			}
 		} catch (Throwable $e) {
 			throw new MobileDemoSeedException(
-				'Could not reopen demo period for assignment create: ' . $e->getMessage(),
+				'Could not reopen demo period for assignment create: ' . $e->getMessage(), // l10n-ok — occ demo-seed console output, admin-facing only
 				0,
 				$e,
 			);
@@ -406,7 +406,7 @@ final class MobileDemoSeedService
 			$msg = $e->getMessage();
 			if ($msg !== 'ASSIGNMENT_OVERLAP' && $msg !== 'ASSIGNMENT_DUPLICATE_SLOT') {
 				throw new MobileDemoSeedException(
-					'Could not create demo assignment: ' . $msg,
+					'Could not create demo assignment: ' . $msg, // l10n-ok — occ demo-seed console output, admin-facing only
 					0,
 					$e,
 				);
@@ -440,13 +440,13 @@ final class MobileDemoSeedService
 				}
 			} catch (Throwable $inner) {
 				throw new MobileDemoSeedException(
-					'Demo assignment slot occupied but could not be resolved: ' . $inner->getMessage(),
+					'Demo assignment slot occupied but could not be resolved: ' . $inner->getMessage(), // l10n-ok — occ demo-seed console output, admin-facing only
 					0,
 					$inner,
 				);
 			}
 			throw new MobileDemoSeedException(
-				'Demo assignment slot occupied but not visible on myRoster — clear overlaps and re-run.',
+				'Demo assignment slot occupied but not visible on myRoster — clear overlaps and re-run.', // l10n-ok — occ demo-seed console output, admin-facing only
 				0,
 				$e,
 			);
@@ -484,7 +484,7 @@ final class MobileDemoSeedService
 			return $id > 0 ? $id : null;
 		} catch (Throwable $e) {
 			throw new MobileDemoSeedException(
-				'Could not create demo open shift: ' . $e->getMessage(),
+				'Could not create demo open shift: ' . $e->getMessage(), // l10n-ok — occ demo-seed console output, admin-facing only
 				0,
 				$e,
 			);

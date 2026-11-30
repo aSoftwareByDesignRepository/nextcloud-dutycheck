@@ -19,7 +19,9 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Response;
 use OCP\AppFramework\Middleware;
+use OCP\IL10N;
 use OCP\IRequest;
+use OCP\L10N\IFactory;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -72,6 +74,7 @@ class AgentAuthMiddleware extends Middleware
 		private readonly string $appId,
 		private readonly ?AgentWebhookDispatcher $webhookDispatcher = null,
 		private readonly ?AgentAccessGate $accessGate = null,
+		private readonly ?IFactory $l10nFactory = null,
 	) {
 	}
 
@@ -84,7 +87,7 @@ class AgentAuthMiddleware extends Middleware
 			// NN-09: a ckst_ value must never flow into Basic/Bearer resolution.
 			$auth = (string)$this->request->getHeader('Authorization');
 			if ($auth !== '' && $this->authorizationContainsAgentToken($auth)) {
-				throw new AgentException('agent_token_invalid', 'Agent tokens are only accepted in the ' . $this->manifest->agentHeader() . ' header.', 401);
+				throw new AgentException('agent_token_invalid', $this->t('Agent tokens are only accepted in the %s header.', [$this->manifest->agentHeader()]), 401);
 			}
 			return;
 		}
@@ -155,7 +158,7 @@ class AgentAuthMiddleware extends Middleware
 		$scope = (string)($tool['scope'] ?? '');
 		if (!$this->agentContext->hasScope($scope)) {
 			$this->writeAudit($token, $tool, $path, AgentAudit::RESULT_DENIED);
-			throw new AgentException('agent_scope_denied', 'Token lacks scope ' . $scope . '.', 403);
+			throw new AgentException('agent_scope_denied', $this->t('Token lacks scope %s.', [$scope]), 403);
 		}
 		$this->agentContext->setTool((string)($tool['name'] ?? 'unknown'));
 		$this->auditedTool = $tool;
@@ -328,7 +331,7 @@ class AgentAuthMiddleware extends Middleware
 			return;
 		}
 
-		throw new AgentException('unknown_param', 'Unknown parameter(s): ' . implode(', ', $unknown), 400, [
+		throw new AgentException('unknown_param', $this->t('Unknown parameters: %s', [implode(', ', $unknown)]), 400, [
 			'acceptedParams' => array_values(array_unique($allowed)),
 			'unknownParams' => $unknown,
 		]);
@@ -453,13 +456,36 @@ class AgentAuthMiddleware extends Middleware
 		$body = [
 			'error' => [
 				'code' => $e->getErrorCode(),
-				'message' => $e->getMessage(),
+				'message' => $this->t($e->getMessage()),
 			],
 		];
 		if ($e->getDetails() !== []) {
 			$body['error']['details'] = $e->getDetails();
 		}
 		return new JSONResponse($body, $e->getHttpStatus());
+	}
+
+	private function l10n(): ?IL10N
+	{
+		return $this->l10nFactory?->get($this->appId);
+	}
+
+	/**
+	 * Catalog msgid → request-locale text. Literal throw sites keep the raw
+	 * English msgid as the exception message; the envelope re-translates
+	 * it here, so every AgentException surfaces localized once the msgid is
+	 * catalogued. Non-catalogued text passes through unchanged and a
+	 * missing factory (older app wiring) falls back to English.
+	 *
+	 * @param list<string> $params
+	 */
+	private function t(string $msgid, array $params = []): string
+	{
+		$l = $this->l10n();
+		if ($l !== null) {
+			return $l->t($msgid, $params);
+		}
+		return $params === [] ? $msgid : vsprintf($msgid, $params);
 	}
 
 	/**

@@ -11,8 +11,10 @@ use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserSession;
+use OCP\L10N\IFactory;
 
 class LicenseController extends Controller
 {
@@ -22,6 +24,7 @@ class LicenseController extends Controller
 		private readonly AccessControlService $access,
 		private readonly LicenseService $license,
 		private readonly IUserSession $userSession,
+		private readonly ?IFactory $l10nFactory = null,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -47,7 +50,7 @@ class LicenseController extends Controller
 				return new JSONResponse([
 					'ok' => false,
 					'error' => 'license_invalid',
-					'message' => 'A license key is required.',
+					'message' => $this->t('A license key is required.'),
 				], Http::STATUS_UNPROCESSABLE_ENTITY);
 			}
 			return new JSONResponse($this->license->apply($uid, $key));
@@ -154,12 +157,32 @@ class LicenseController extends Controller
 		return $uid;
 	}
 
+	private function l10n(): ?IL10N
+	{
+		return $this->l10nFactory?->get('dutycheck');
+	}
+
+	/**
+	 * Catalog msgid → request-locale text, English fallback when the factory
+	 * is unavailable (test stubs, older wiring).
+	 *
+	 * @param list<string> $params
+	 */
+	private function t(string $msgid, array $params = []): string
+	{
+		$l = $this->l10n();
+		if ($l !== null) {
+			return $l->t($msgid, $params);
+		}
+		return $params === [] ? $msgid : vsprintf($msgid, $params);
+	}
+
 	private function fromLicenseException(LicenseException $e): JSONResponse
 	{
 		return new JSONResponse([
 			'ok' => false,
 			'error' => $e->getErrorCode(),
-			'message' => $e->getMessage(),
+			'message' => $this->t($e->getMessage()),
 		], $e->getHttpStatus());
 	}
 }

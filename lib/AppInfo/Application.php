@@ -532,7 +532,8 @@ class Application extends App implements IBootstrap
 				$c->query(\Psr\Log\LoggerInterface::class),
 				'dutycheck',
 				$c->query(\OCA\DutyCheck\Agent\AgentWebhookDispatcher::class),
-				$c->query(\OCA\DutyCheck\Agent\AgentAccessGate::class)
+				$c->query(\OCA\DutyCheck\Agent\AgentAccessGate::class),
+				$c->query(\OCP\L10N\IFactory::class)
 			);
 		});
 		$context->registerMiddleware(\OCA\DutyCheck\Middleware\AgentAuthMiddleware::class);
