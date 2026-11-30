@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 namespace OCA\DutyCheck\Middleware;
 
+use OCA\DutyCheck\Agent\AgentAccessGate;
 use OCA\DutyCheck\Agent\AgentAudit;
 use OCA\DutyCheck\Agent\AgentAuditMapper;
 use OCA\DutyCheck\Agent\AgentContext;
@@ -70,6 +71,7 @@ class AgentAuthMiddleware extends Middleware
 		private readonly LoggerInterface $logger,
 		private readonly string $appId,
 		private readonly ?AgentWebhookDispatcher $webhookDispatcher = null,
+		private readonly ?AgentAccessGate $accessGate = null,
 	) {
 	}
 
@@ -134,6 +136,16 @@ class AgentAuthMiddleware extends Middleware
 		} catch (AgentException $e) {
 			$this->writeAudit($token, $tool, $path, AgentAudit::RESULT_DENIED);
 			throw $e;
+		}
+
+		// Armed-principal access door: the token owner's app access is
+		// re-evaluated per request — a user removed from the app's allowed
+		// set must have their scoped tokens die on the next call, same as
+		// their session would at the app-access middleware. The armed path
+		// has no session, so the door is evaluated here on the resolved uid.
+		if ($this->accessGate !== null && !$this->accessGate->canUseApp($token->getUserId())) {
+			$this->writeAudit($token, $tool, $path, AgentAudit::RESULT_DENIED);
+			throw new AgentException('agent_scope_denied', 'Token owner has no app access.', 403);
 		}
 
 		if ($isManifestEndpoint) {
