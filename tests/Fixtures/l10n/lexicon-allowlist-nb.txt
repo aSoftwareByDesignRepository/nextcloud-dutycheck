@@ -10,3 +10,4 @@ url # abbrev — URL, standard loanword in nb UI text
 integritetshash # shared — nb compound integritet+hash; same spelling in da but valid nb
 kalenderfeed # loanword — accepted loanword compound in nb UI usage
 kalenderfeeden # loanword — definite singular of kalenderfeed
+autentisering # shared — legit nb word for authentication; flat nb_NO wordlist gap, identical spelling in sv
