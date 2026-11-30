@@ -94,7 +94,7 @@ $dcPrintNonce = \OC::$server->get(\OC\Security\CSP\ContentSecurityPolicyNonceMan
 			<?php endif; ?>
 
 			<div class="dc-print-table-wrap" tabindex="0" role="region" aria-labelledby="dc-print-title">
-				<table class="dc-print-table">
+				<table class="dc-print-table dc-table--cards">
 					<caption class="dc-sr-only">
 						<?php p($l->t('Duty assignments for this period')); ?>
 					</caption>
@@ -122,18 +122,18 @@ $dcPrintNonce = \OC::$server->get(\OC\Security\CSP\ContentSecurityPolicyNonceMan
 								$overnight = $st !== '' && $en !== '' && $en < $st;
 								?>
 								<tr>
-									<td><?php p((string) ($a['dutyDate'] ?? '')); ?></td>
-									<td><?php p($st); ?></td>
-									<td>
+									<td data-cell="<?php p($l->t('Date')); ?>"><?php p((string) ($a['dutyDate'] ?? '')); ?></td>
+									<td data-cell="<?php p($l->t('Start')); ?>"><?php p($st); ?></td>
+									<td data-cell="<?php p($l->t('End')); ?>">
 										<?php p($en); ?>
 										<?php if ($overnight): ?>
 											<span class="dc-print-overnight" title="<?php p($l->t('Continues into the next day.')); ?>">*</span>
 										<?php endif; ?>
 									</td>
-									<td><?php p((string) ($a['employeeName'] ?? '')); ?></td>
-									<td><?php p((string) ($a['locationName'] ?? '')); ?></td>
-									<td><?php p(str_replace('{n}', (string) ((int) ($a['breakMinutes'] ?? 0)), $l->t('{n} min'))); ?></td>
-									<td><?php p((string) ($a['note'] ?? '')); ?></td>
+									<td data-cell="<?php p($l->t('Employee')); ?>"><?php p((string) ($a['employeeName'] ?? '')); ?></td>
+									<td data-cell="<?php p($l->t('Location')); ?>"><?php p((string) ($a['locationName'] ?? '')); ?></td>
+									<td data-cell="<?php p($l->t('Break')); ?>"><?php p(str_replace('{n}', (string) ((int) ($a['breakMinutes'] ?? 0)), $l->t('{n} min'))); ?></td>
+									<td data-cell="<?php p($l->t('Note')); ?>"><?php p((string) ($a['note'] ?? '')); ?></td>
 								</tr>
 							<?php endforeach; ?>
 						<?php endif; ?>

@@ -61,7 +61,7 @@ $myAbsencesUrl = (string) ($urls['myAbsences'] ?? '#');
 		<a class="button" href="<?php p($myAbsencesUrl); ?>"><?php p($l->t('My absences — request time off')); ?></a>
 	</div>
 	<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-my-roster-title">
-		<table class="dc-table" id="dc-my-roster-table" aria-describedby="dc-my-roster-status">
+		<table class="dc-table dc-table--cards" id="dc-my-roster-table" aria-describedby="dc-my-roster-status"><!-- tablecards:ok — tbody rows are JS-rendered by js/my-roster.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Your published shifts in the selected range')); ?></caption>
 			<thead>
 				<tr>

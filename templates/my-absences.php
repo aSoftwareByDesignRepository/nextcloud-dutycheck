@@ -58,7 +58,7 @@ $readonlyAbsences = !empty($_['readonlyAbsencesForCurrentUser']);
 		</div>
 	</header>
 	<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-my-absences-title">
-		<table class="dc-table" id="dc-my-absences-table">
+		<table class="dc-table dc-table--cards" id="dc-my-absences-table"><!-- tablecards:ok — tbody rows are JS-rendered by js/my-absences.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Your absence requests and statuses')); ?></caption>
 			<thead>
 				<tr>

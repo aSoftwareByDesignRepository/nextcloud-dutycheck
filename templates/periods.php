@@ -31,7 +31,7 @@ $isAppAdmin = !empty($_['isAppAdmin']);
 		</div>
 	</header>
 	<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-periods-title">
-		<table class="dc-table" aria-busy="true">
+		<table class="dc-table dc-table--cards" aria-busy="true"><!-- tablecards:ok — tbody rows are JS-rendered by js/periods.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Periods and their lifecycle actions')); ?></caption>
 			<thead>
 				<tr>
@@ -128,7 +128,7 @@ $isAppAdmin = !empty($_['isAppAdmin']);
 	<div id="dc-snapshot-integrity-banner" class="dc-integrity-banner" role="alert" hidden></div>
 	<p id="dc-snapshot-verify-result" class="dc-field__hint" aria-live="polite"></p>
 	<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-snapshot-title">
-		<table class="dc-table" aria-busy="true">
+		<table class="dc-table dc-table--cards" aria-busy="true"><!-- tablecards:ok — tbody rows are JS-rendered by js/periods.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Snapshots of the selected period')); ?></caption>
 			<thead>
 				<tr>
@@ -157,7 +157,7 @@ $isAppAdmin = !empty($_['isAppAdmin']);
 		</div>
 	</header>
 	<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-audit-title">
-		<table class="dc-table" aria-busy="true">
+		<table class="dc-table dc-table--cards" aria-busy="true"><!-- tablecards:ok — tbody rows are JS-rendered by js/periods.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Recent audit events for selected period')); ?></caption>
 			<thead>
 				<tr>

@@ -122,7 +122,7 @@ $defaultTimezone = (string) ($_['defaultTimezone'] ?? ($clientHints['timezone'] 
 	</header>
 	<p id="dc-locations-table-status" class="dc-roster-virtual-status" aria-hidden="true"></p>
 	<div class="dc-table-wrap dc-windowed-table" id="dc-locations-table-wrap" tabindex="0" role="region" aria-labelledby="dc-locations-title">
-		<table class="dc-table">
+		<table class="dc-table dc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by js/locations.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Locations list')); ?></caption>
 			<thead>
 				<tr>

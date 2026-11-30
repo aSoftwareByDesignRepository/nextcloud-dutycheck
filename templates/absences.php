@@ -104,7 +104,7 @@ $rosterUrl = (string) ($urls['roster'] ?? '');
 	</header>
 	<p id="dc-absences-table-status" class="dc-roster-virtual-status" aria-hidden="true"></p>
 	<div class="dc-table-wrap dc-windowed-table" id="dc-absences-table-wrap" tabindex="0" role="region" aria-labelledby="dc-absences-title">
-		<table class="dc-table">
+		<table class="dc-table dc-table--cards"><!-- tablecards:ok — tbody rows are JS-rendered by js/absences.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Absences list')); ?></caption>
 			<thead>
 				<tr>

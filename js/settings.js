@@ -810,10 +810,18 @@
 				const displayName = String(row.displayName || userId);
 				const label = displayName === userId ? userId : `${displayName} (${userId})`;
 				const tr = create('tr');
-				tr.appendChild(create('td', { text: label }));
-				tr.appendChild(create('td', { text: roleLabel(row.role) }));
-				tr.appendChild(create('td', { text: formatAssignedAt(row.createdAt) }));
+				const cells = [
+					{ label: t('dutycheck', 'User'), text: label },
+					{ label: t('dutycheck', 'Role'), text: roleLabel(row.role) },
+					{ label: t('dutycheck', 'Assigned'), text: formatAssignedAt(row.createdAt) },
+				];
+				for (const cell of cells) {
+					const td = create('td', { text: cell.text });
+					td.dataset.cell = cell.label;
+					tr.appendChild(td);
+				}
 				const actionsTd = create('td', { class: 'dc-table__col--actions' });
+				actionsTd.dataset.cell = t('dutycheck', 'Actions');
 				const removeBtn = create('button', {
 					type: 'button',
 					class: 'button',

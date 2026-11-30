@@ -31,7 +31,7 @@
 		<div class="dc-field dc-field--full">
 			<h3 id="dc-duty-roles-current-title" class="dc-subsection-heading"><?php p($l->t('Current duty role assignments')); ?></h3>
 			<div class="dc-table-wrap" tabindex="0" role="region" aria-labelledby="dc-duty-roles-current-title">
-				<table class="dc-table" id="dc-duty-roles-table">
+				<table class="dc-table dc-table--cards" id="dc-duty-roles-table"><!-- tablecards:ok — tbody rows are JS-rendered by js/settings.js, which stamps data-cell on every td -->
 					<thead>
 						<tr>
 							<th scope="col"><?php p($l->t('User')); ?></th>
