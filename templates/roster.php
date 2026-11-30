@@ -198,7 +198,7 @@ foreach (\OCA\DutyCheck\Service\RosterService::rosterApiConflictMessageKeys() as
 	<div id="dc-roster-list-panel" hidden>
 		<p id="dc-roster-list-status" class="dc-roster-virtual-status" aria-hidden="true"></p>
 		<div class="dc-table-wrap dc-roster-list-scroller" id="dc-assignments-table-wrap" tabindex="0" role="region" aria-labelledby="dc-assignments-title">
-		<table class="dc-table" id="dc-assignments-table">
+		<table class="dc-table dc-table--cards" id="dc-assignments-table"><!-- tablecards:ok — tbody rows are JS-rendered by js/roster.js, which stamps data-cell on every td -->
 			<caption class="dc-sr-only"><?php p($l->t('Assignments for the selected period')); ?></caption>
 			<thead>
 				<tr>
@@ -307,7 +307,7 @@ foreach (\OCA\DutyCheck\Service\RosterService::rosterApiConflictMessageKeys() as
 			<?php p($l->t('Download CSV')); ?>
 		</a>
 		<a class="button" id="dc-roster-export-print" href="#" target="_blank" rel="noopener noreferrer" aria-describedby="dc-roster-export-hint">
-			<?php p($l->t('Open printable view')); ?>
+			<?php p($l->t('Open printable view')); ?><span class="dc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 		</a>
 	</div>
 </section>

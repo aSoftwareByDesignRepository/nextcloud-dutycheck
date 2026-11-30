@@ -242,6 +242,10 @@
 						'aria-label': t('dutycheck', 'Open ArbeitszeitCheck'),
 					},
 				});
+				openPeer.appendChild(create('span', {
+					class: 'dc-sr-only',
+					text: t('dutycheck', '(opens in a new tab)'),
+				}));
 				wrap.appendChild(openPeer);
 			}
 		} else if (dcRowReadOnlyIntegration) {

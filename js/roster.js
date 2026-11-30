@@ -942,6 +942,10 @@
 						'aria-label': recoveryLabel,
 					},
 				});
+				recoveryLink.appendChild(create('span', {
+					class: 'dc-sr-only',
+					text: t('dutycheck', '(opens in a new tab)'),
+				}));
 				actions.appendChild(recoveryLink);
 			}
 			const assignmentIds = Array.isArray(conflict?.assignmentIds) ? conflict.assignmentIds : [];

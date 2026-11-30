@@ -61,7 +61,7 @@
 			<div class="dc-form-actions dc-at-integration__actions">
 				<button type="button" class="button primary" id="dc-at-sync-btn"><?php p($l->t('Sync now')); ?></button>
 				<button type="button" class="button danger" id="dc-at-purge-legacy-btn" hidden><?php p($l->t('Remove legacy DutyCheck absences')); ?></button>
-				<a class="button" id="dc-at-open-peer" hidden target="_blank" rel="noopener noreferrer"><?php p($l->t('Open ArbeitszeitCheck')); ?></a>
+				<a class="button" id="dc-at-open-peer" hidden target="_blank" rel="noopener noreferrer"><?php p($l->t('Open ArbeitszeitCheck')); ?><span class="dc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span></a>
 			</div>
 		</div>
 	</div>
