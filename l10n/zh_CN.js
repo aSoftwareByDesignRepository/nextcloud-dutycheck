@@ -1693,6 +1693,7 @@ OC.L10N.register(
 	"Events" : "事件",
 	"Last delivery" : "上次送达",
 	"Failed deliveries:" : "投递失败：",
+	"Not found." : "未找到。",
 	"State" : "状态",
 	"Webhook endpoints" : "Webhook 端点",
 	"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time." : "你的 AI 助手可以注册端点，每当它在此处更改内容时，这些端点都会收到签名通知。它们属于你——可以随时测试或撤销。",

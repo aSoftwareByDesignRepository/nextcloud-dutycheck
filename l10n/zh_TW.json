@@ -1751,6 +1751,7 @@
 		"Events": "事件",
 		"Last delivery": "上次送達",
 		"Failed deliveries:": "投遞失败：",
+		"Not found.": "找不到。",
 		"State": "狀態",
 		"Webhook endpoints": "Webhook 端點",
 		"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.": "你的 AI 助理可以註冊端點，每當它在此變更內容時，這些端點都會收到簽章通知。它們屬於你——可以隨時測試或撤銷。",

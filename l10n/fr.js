@@ -1693,6 +1693,7 @@ OC.L10N.register(
 	"Events" : "Événements",
 	"Last delivery" : "Dernière remise",
 	"Failed deliveries:" : "Livraisons échouées :",
+	"Not found." : "Introuvable.",
 	"State" : "État",
 	"Webhook endpoints" : "Points de terminaison webhook",
 	"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time." : "Votre assistant IA peut enregistrer des points de terminaison qui reçoivent une notification signée chaque fois qu’il modifie quelque chose ici. Ils vous appartiennent — testez-les ou révoquez-les à tout moment.",
