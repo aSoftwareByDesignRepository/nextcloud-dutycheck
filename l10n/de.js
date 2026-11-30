@@ -1692,6 +1692,7 @@ OC.L10N.register(
 	"Endpoint" : "Endpunkt",
 	"Events" : "Ereignisse",
 	"Last delivery" : "Letzte Zustellung",
+	"Failed deliveries:" : "Fehlgeschlagene Zustellungen:",
 	"State" : "Status",
 	"Webhook endpoints" : "Webhook-Endpunkte",
 	"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time." : "Ihr KI-Assistent kann Endpunkte registrieren, die eine signierte Benachrichtigung erhalten, wenn er hier etwas ändert. Sie gehören Ihnen — testen oder widerrufen Sie sie jederzeit.",

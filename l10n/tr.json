@@ -1749,6 +1749,7 @@
         "Endpoint": "Uç nokta",
         "Events": "Olaylar",
         "Last delivery": "Son teslimat",
+        "Failed deliveries:": "Başarısız teslimatlar:",
         "State": "Durum",
         "Webhook endpoints": "Webhook uç noktaları",
         "Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.": "Yapay zekâ asistanınız, burada bir şeyi değiştirdiğinde imzalı bildirim alan uç noktalar kaydedebilir. Bunlar size aittir — istediğiniz zaman test edin veya iptal edin.",
