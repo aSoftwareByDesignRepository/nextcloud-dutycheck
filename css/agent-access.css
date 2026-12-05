@@ -178,23 +178,16 @@
 	flex-wrap: wrap;
 	gap: var(--dc-space-1, 4px);
 }
-/* Scope pills wrap BETWEEN whole badges AND break at word boundaries
- * INSIDE one when the badge is wider than the cell — a nowrap 166px pill
- * contributes the full label as min-content, which no ~620px settings
- * card can host beside label+3 dates+actions: the cell bound then caps
- * the painted box while the badge paints on over the Created column
- * (meta_pill_overlap, ivc-vis-r44). white-space:normal drops the badge's
- * min-content to its longest word (~85px) so the column fits; break-word
- * — NOT the badge recipe's 'anywhere' — splits only genuinely
- * unbreakable words (German compounds) and never collapses to
- * char-per-line (clipped_chips). overflow:hidden is the last-resort
- * guard so nothing ever paints past the pill into the next cell. The
+/* Scope pills wrap BETWEEN whole badges, never mid-label: nowrap keeps
+ * each badge's min-content at its complete label so the flex container
+ * breaks lines at badge boundaries (clipped_chips, dc-vis-r60). The
+ * 11rem scopes-cell cap is wider than the longest rendered scope label;
+ * overflow:hidden remains only as the last-resort paint guard. The
  * two-class selector is load-order-proof: a bare .dc-agent-scope ties
  * .dc-badge's (0,1,0) and loses whenever the app sheet is served after
  * this pack. */
 .dc-agent-scopes .dc-agent-scope {
-	white-space: normal;
-	overflow-wrap: break-word;
+	white-space: nowrap;
 	min-width: 0;
 	max-width: 100%;
 	overflow: hidden;
