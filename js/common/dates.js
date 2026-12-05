@@ -47,6 +47,66 @@
 		return D.repaintTemporalChrome(root, { pickerLabel: tr('Choose date') });
 	}
 
+	function normalizeDisplayDateText(value) {
+		return String(value ?? '')
+			.replace(/[\u00a0\u202f]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim()
+			.toLowerCase();
+	}
+
+	function pushDateCandidate(candidates, seen, month, day) {
+		const key = month + ':' + day;
+		if (!seen.has(key)) {
+			seen.add(key);
+			candidates.push({ month, day });
+		}
+	}
+
+	function parseDisplayDateToIso(raw, localeOverride) {
+		const direct = D.parseDisplayDateToIso(raw, localeOverride);
+		if (direct !== null) {
+			return direct;
+		}
+		const text = normalizeDisplayDateText(raw);
+		if (!text) {
+			return null;
+		}
+		const lang = D.normalizeLang(localeOverride || D.currentLocale());
+		const yearMatch = text.match(/(?:^|[^0-9])([0-9]{4})(?![0-9])/);
+		if (!yearMatch) {
+			return null;
+		}
+		const year = Number(yearMatch[1]);
+		const masked = text.slice(0, yearMatch.index) + ' ' + text.slice(yearMatch.index + yearMatch[0].length);
+		const numbers = (masked.match(/[0-9]{1,2}/g) || [])
+			.map((n) => Number(n))
+			.filter((n) => n >= 1 && n <= 31);
+		const candidates = [];
+		const seen = new Set();
+		if (numbers.length === 1) {
+			for (let month = 1; month <= 12; month++) {
+				pushDateCandidate(candidates, seen, month, numbers[0]);
+			}
+		} else if (numbers.length >= 2) {
+			pushDateCandidate(candidates, seen, numbers[0], numbers[1]);
+			pushDateCandidate(candidates, seen, numbers[1], numbers[0]);
+		} else {
+			for (let month = 1; month <= 12; month++) {
+				for (let day = 1; day <= 31; day++) {
+					pushDateCandidate(candidates, seen, month, day);
+				}
+			}
+		}
+		for (const candidate of candidates) {
+			const iso = D.isoFromYmd(year, candidate.month, candidate.day);
+			if (iso && normalizeDisplayDateText(D.formatDisplayDate(iso, lang)) === text) {
+				return iso;
+			}
+		}
+		return null;
+	}
+
 	/**
 	 * Compact planner column header (weekday short + day number).
 	 * Weekend/today flags use the duty calendar day (noon-UTC anchor).
@@ -145,7 +205,7 @@
 		toInstant: D.toInstant,
 		toCalendarAnchor: D.toCalendarAnchor,
 		isoForDateInput: D.isoForDateInput,
-		parseDisplayDateToIso: D.parseDisplayDateToIso,
+		parseDisplayDateToIso,
 		formatClock24FromTimeString: D.formatClock24FromTimeString,
 		formatClock24Range: D.formatClock24Range,
 		wallClockMinutesFromTimeString: D.wallClockMinutesFromTimeString,

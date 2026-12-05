@@ -10,9 +10,10 @@ import { plannerCredsCandidates } from './helpers/auth.js'
  * real browser engines under a negative-offset and a UTC+14 zone.
  *
  * Invariant: formatDisplayDate renders the locale's golden medium date for
- * the exact calendar day, ISO input parses verbatim, the picked value
- * round-trips through <input type=date> untouched, and every date input
- * carries a visible labelled picker button.
+ * the exact calendar day and parseDisplayDateToIso round-trips that display
+ * value, ISO input parses verbatim, the picked value round-trips through
+ * <input type=date> untouched, and every date input carries a visible
+ * labelled picker button.
  */
 
 const ZONES = ['America/New_York', 'Pacific/Kiritimati']
@@ -44,12 +45,14 @@ for (const zone of ZONES) {
             rendered: D.formatDisplayDate(d),
             expected: formatter.format(new Date(Date.UTC(year, month - 1, dayOfMonth, 12))),
             isoParse: D.parseDisplayDateToIso(d),
+            roundTrip: D.parseDisplayDateToIso(D.formatDisplayDate(d)),
           }
         })
       }, DAYS)
       for (const r of shifts) {
         expect(r.rendered, `${r.day} rendered in ${zone}`).toBe(r.expected)
         expect(r.isoParse, `${r.day} ISO parse in ${zone}`).toBe(r.day)
+        expect(r.roundTrip, `${r.day} display round-trip in ${zone}`).toBe(r.day)
       }
 
       // Picked value must not shift in the input itself.

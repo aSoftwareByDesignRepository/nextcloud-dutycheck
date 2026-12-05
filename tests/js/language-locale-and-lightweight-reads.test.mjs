@@ -124,6 +124,23 @@ describe('dates.js language vs locale', () => {
 		return sandbox.window.DutyCheckDates;
 	}
 
+	it('round-trips rendered medium display dates through parseDisplayDateToIso', () => {
+		for (const locale of ['en-US', 'de-DE', 'nl-NL', 'fr-FR', 'pt-PT']) {
+			const d = load({
+				'data-locale': locale,
+				'data-language': 'en',
+				lang: 'en-US',
+				'data-first-day-of-week': '1',
+				'data-timezone': 'UTC',
+			});
+			for (const day of ['2026-01-01', '2026-03-29', '2026-10-20', '2026-12-31']) {
+				const rendered = d.formatDisplayDate(day);
+				assert.notEqual(rendered, '');
+				assert.equal(d.parseDisplayDateToIso(rendered), day, `${locale} ${day} rendered ${rendered}`);
+			}
+		}
+	});
+
 	it('keeps Dutch locale dates while English relative language', () => {
 		const d = load({
 			'data-locale': 'nl-NL',
