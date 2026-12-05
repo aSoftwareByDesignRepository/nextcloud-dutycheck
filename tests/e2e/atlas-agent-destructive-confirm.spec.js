@@ -98,12 +98,13 @@ function cleanupFixtures() {
 }
 
 /**
- * Machine-readable copy proof. The accessible-name computation for this
- * dialog is its aria-labelledby target; assert both the referenced id and
- * the exact text it resolves to, rather than relying on a visual-only h3.
+ * Machine-readable copy proof. Assert the aria-labelledby id/source in the
+ * DOM AND Chromium's native accessibility-tree name for the same dialog —
+ * a visual-only h3 or a hand-computed label would not prove what assistive
+ * technology actually exposes.
  */
 async function readDialogCopy(page) {
-	return await page.locator('#dc-agent-revoke-dialog').evaluate((dlg) => {
+	const copy = await page.locator('#dc-agent-revoke-dialog').evaluate((dlg) => {
 		const heading = dlg.querySelector('#dc-agent-revoke-h')
 		const refs = (dlg.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
 		const ariaText = refs.map((id) => (document.getElementById(id)?.textContent || '').trim()).join(' ').trim()
@@ -116,6 +117,20 @@ async function readDialogCopy(page) {
 			dialogHtml: dlg.outerHTML,
 		}
 	})
+	const client = await page.context().newCDPSession(page)
+	const doc = await client.send('DOM.getDocument')
+	const query = await client.send('DOM.querySelector', {
+		nodeId: doc.root.nodeId,
+		selector: '#dc-agent-revoke-dialog',
+	})
+	const described = await client.send('DOM.describeNode', { nodeId: query.nodeId })
+	const axTree = await client.send('Accessibility.getFullAXTree')
+	const axNode = (axTree.nodes || []).find((node) => node.backendDOMNodeId === described.node.backendNodeId)
+	const labelledbyProperty = (axNode?.properties || []).find((prop) => prop.name === 'labelledby')
+	copy.nativeAccessibilityRole = axNode?.role?.value || ''
+	copy.nativeAccessibleName = axNode?.name?.value || ''
+	copy.nativeLabelledbyTexts = (labelledbyProperty?.value?.relatedNodes || []).map((node) => node.text || '')
+	return copy
 }
 
 async function assertOpenCopy(page, action, expected) {
@@ -125,6 +140,9 @@ async function assertOpenCopy(page, action, expected) {
 	expect(copy.visibleHeading, `${action}: visible destructive heading`).toBe(expected.title)
 	expect(copy.ariaLabelledby, `${action}: dialog aria-labelledby points at the h3`).toBe('dc-agent-revoke-h')
 	expect(copy.ariaAccessibleNameSource, `${action}: aria-labelledby accessible name source`).toBe(expected.title)
+	expect(copy.nativeAccessibilityRole, `${action}: native accessibility role`).toBe('dialog')
+	expect(copy.nativeAccessibleName, `${action}: native accessibility-tree accessible name`).toBe(expected.title)
+	expect(copy.nativeLabelledbyTexts, `${action}: native labelledby resolves to the same h3 copy`).toEqual([expected.title])
 	expect(copy.bodyText, `${action}: body copy names the same action and fixture`).toBe(expected.body)
 	expect(copy.confirmText, `${action}: danger button agrees with the action`).toBe(expected.button)
 	return copy
