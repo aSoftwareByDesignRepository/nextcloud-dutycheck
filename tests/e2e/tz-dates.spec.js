@@ -9,9 +9,10 @@ import { plannerCredsCandidates } from './helpers/auth.js'
  * saw "pick N, display N-1". This spec runs the real production code path in
  * real browser engines under a negative-offset and a UTC+14 zone.
  *
- * Invariant: parseDisplayDateToIso(formatDisplayDate(d)) === d for every
- * calendar day, plus the picked value round-trips through <input type=date>
- * untouched, and every date input carries a visible labelled picker button.
+ * Invariant: formatDisplayDate renders the locale's golden medium date for
+ * the exact calendar day, ISO input parses verbatim, the picked value
+ * round-trips through <input type=date> untouched, and every date input
+ * carries a visible labelled picker button.
  */
 
 const ZONES = ['America/New_York', 'Pacific/Kiritimati']
@@ -32,14 +33,23 @@ for (const zone of ZONES) {
 
       const shifts = await page.evaluate((days) => {
         const D = window.DutyCheckDates
-        return days.map((d) => ({
-          day: d,
-          rendered: D.formatDisplayDate(d),
-          roundTrip: D.parseDisplayDateToIso(D.formatDisplayDate(d)),
-        }))
+        const formatter = new Intl.DateTimeFormat(D.currentLocale(), {
+          dateStyle: 'medium',
+          timeZone: 'UTC',
+        })
+        return days.map((d) => {
+          const [year, month, dayOfMonth] = d.split('-').map(Number)
+          return {
+            day: d,
+            rendered: D.formatDisplayDate(d),
+            expected: formatter.format(new Date(Date.UTC(year, month - 1, dayOfMonth, 12))),
+            isoParse: D.parseDisplayDateToIso(d),
+          }
+        })
       }, DAYS)
       for (const r of shifts) {
-        expect(r.roundTrip, `${r.day} rendered '${r.rendered}' in ${zone}`).toBe(r.day)
+        expect(r.rendered, `${r.day} rendered in ${zone}`).toBe(r.expected)
+        expect(r.isoParse, `${r.day} ISO parse in ${zone}`).toBe(r.day)
       }
 
       // Picked value must not shift in the input itself.
