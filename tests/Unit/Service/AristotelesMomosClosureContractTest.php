@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OCA\DutyCheck\Tests\Unit\Service;
 
-use OCA\DutyCheck\Service\MobileController;
 use OCA\DutyCheck\Service\PeerRosterService;
 use OCA\DutyCheck\Service\PushQuietHoursService;
 use OCA\DutyCheck\Service\RosterService;
