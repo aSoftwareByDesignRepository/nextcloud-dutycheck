@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.17 - 2026-12-07
+
+### Added
+
+- agent access and webhook administration: scoped agent tokens, webhook endpoint
+  management, owner-scoped webhook fan-out, contract updates, and an atomic
+  per-minute read budget for agent API calls
+- agent token owner access-door enforcement and operational webhook delivery
+  improvements
+
+### Fixed
+
+- medium display dates parse correctly across localized roster and period surfaces
+- agent-auth destructive confirmations, scope badges, token-table layout, empty-state
+  reloads, and webhook UI copy corrected
+- mobile and tablet card layouts collapse safely; clipped action cells, chips,
+  labels, and form controls corrected
+- license-seat search avoids nested interactive controls and the shared license
+  page template is resynchronized
+- accessibility improvements for external links, destructive dialogs, form rhythm,
+  and table/card behavior
+- config-transfer packaging resynchronized, including API boundary handling and
+  manifest coverage
+- localization catalog heals across the shipped language set, including agent-auth,
+  license, transfer, weekday, and webhook strings
+- demo seeding, roster specs, timezone oracles, and release-repository hygiene
+  corrected
+
 ## 0.3.16 - 2026-11-17
 
 ### Added
