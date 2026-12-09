@@ -1661,7 +1661,7 @@ OC.L10N.register(
 	"You selected %1$d people but only %2$d seats remain. Only free seats will be assigned." : "Seleccionó %1$d personas pero solo quedan %2$d plazas. Solo se asignarán las plazas libres.",
 	"You stay a member of Default so existing rosters remain visible." : "Sigue siendo miembro de Default para que las listas existentes sigan siendo visibles.",
 	"Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time." : "Su asistente de IA puede registrar endpoints que reciben una notificación firmada cada vez que cambia algo aquí. Le pertenecen — pruébelos o revóquelos en cualquier momento.",
-	"Your AI is connected" : "Tu IA está conectada",
+	"Your AI is connected" : "Su IA está conectada",
 	"Your absence requests and statuses" : "Sus solicitudes y estados de ausencia",
 	"Your account is not linked to an employee record. Ask a planner to link your Nextcloud account before you can manage absences." : "Su cuenta no está vinculada a un registro de empleado. Pídale a un planificador que vincule su cuenta Nextcloud antes de poder administrar las ausencias.",
 	"Your account is not linked to an employee record. Ask a planner to link your Nextcloud account before you can see duties or calendar links." : "Su cuenta no está vinculada a un registro de empleado. Pídale a un planificador que vincule su cuenta Nextcloud antes de que pueda ver las tareas o los enlaces del calendario.",
