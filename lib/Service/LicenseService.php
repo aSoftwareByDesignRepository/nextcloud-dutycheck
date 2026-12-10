@@ -204,7 +204,7 @@ class LicenseService
 					throw $e;
 				}
 
-				return $this->status();
+				return $this->mutationResponse($this->status());
 			},
 		);
 	}
@@ -227,9 +227,41 @@ class LicenseService
 					$this->db->rollBack();
 					throw $e;
 				}
-				return $this->status();
+				return $this->mutationResponse($this->status());
 			},
 		);
+	}
+
+	/**
+	 * Successful license mutations persist before they answer. The synced
+	 * license page treats only an explicit ok/success/saved flag as success;
+	 * bare status-shaped responses otherwise surface as false failures after
+	 * the write already committed. Keep the additive status payload intact
+	 * for existing consumers and add the canonical license-state wrapper the
+	 * shared client uses to distinguish valid/expired saves.
+	 *
+	 * @param array<string, mixed> $status
+	 * @return array<string, mixed>
+	 */
+	private function mutationResponse(array $status): array
+	{
+		$state = is_array($status['state'] ?? null) ? $status['state'] : null;
+		$valid = (bool)($state['valid'] ?? false);
+		$license = [
+			'state' => $state === null ? 'missing' : ($valid ? 'valid' : 'expired'),
+			'valid' => $valid,
+		];
+		if ($state !== null) {
+			$license['customerId'] = $state['customerId'] ?? null;
+			$license['validUntil'] = $state['validUntil'] ?? null;
+			$license['mobileSeats'] = $state['mobileSeats'] ?? null;
+		}
+
+		return array_merge($status, [
+			'ok' => true,
+			'license' => $license,
+			'licenseStatus' => $license,
+		]);
 	}
 
 	/**
