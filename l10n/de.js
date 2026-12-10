@@ -1767,6 +1767,21 @@ OC.L10N.register(
 	"{title}: {have} of {need} staff ({time})" : "{title}: {have} von {need} Personen ({time})",
 	"{unlinked} of {total} active employees have no linked Nextcloud account — absences for them stay in DutyCheck until accounts are linked on the Employees page." : "{unlinked} von {total} aktiven Beschäftigten haben kein verknüpftes Nextcloud-Konto — Abwesenheiten für sie bleiben in DutyCheck, bis die Konten auf der Seite „Beschäftigte“ verknüpft sind.",
 	"{used} of {total} seats used" : "{used} von {total} Sitzen genutzt",
-	"“Must fix” issues block publishing." : "„Muss behoben werden“-Punkte blockieren die Veröffentlichung."
+	"“Must fix” issues block publishing." : "„Muss behoben werden“-Punkte blockieren die Veröffentlichung.",
+	"If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role." : "If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role.",
+	"Weekly target (h)" : "Wochenziel (h)",
+	"Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target." : "Optionales festes Wochenziel für die Wochenansicht (z. B. 30). Leer lassen für kein Ziel.",
+	"Week" : "Woche",
+	"Week overview" : "Wochenübersicht",
+	"People and rooms at a glance — totals update as you plan." : "Personen und Räume auf einen Blick — Summen aktualisieren sich beim Planen.",
+	"Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target." : "Das Wochenziel muss zwischen 0,5 und 168 Stunden in 0,5-Schritten liegen — oder leer bleiben für kein Ziel.",
+	"Off" : "frei",
+	"people" : "Personen",
+	"Room occupancy" : "Raumbelegung",
+	"Room total" : "Raumsumme",
+	"Week (h)" : "Woche (h)",
+	"Soll (h)" : "Soll (h)",
+	"Diff (h)" : "Diff. (h)",
+	"Week overview could not be loaded." : "Die Wochenübersicht konnte nicht geladen werden."
 	}
 );

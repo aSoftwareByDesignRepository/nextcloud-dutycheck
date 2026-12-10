@@ -1315,6 +1315,9 @@ label.dc-checkbox {
 .dc-form-grid--employees > .dc-field--employee-name {
 	grid-column: 1 / -1;
 }
+.dc-form-grid--employees > .dc-field--employee-weekly-target {
+	grid-column: 1 / -1;
+}
 .dc-form-grid--employees > .dc-field--employee-active {
 	grid-column: 1 / -1;
 }
@@ -3228,6 +3231,9 @@ button:focus-visible,
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.dc-form-grid--employees > .dc-field--employee-name {
+		grid-column: 1 / 2;
+	}
+	.dc-form-grid--employees > .dc-field--employee-weekly-target {
 		grid-column: 1 / 2;
 	}
 	.dc-form-grid--employees > .dc-field--employee-active {
@@ -6254,4 +6260,82 @@ tr.dc-my-roster__row--standby > td {
 .dc-license-modal textarea[aria-invalid='true'] {
 	border-color: var(--color-error-text, var(--color-element-error, #cc4646)) !important;
 	box-shadow: 0 0 0 1px var(--color-error-text, var(--color-element-error, #cc4646));
+}
+
+/* ── Week view (FM-03/FM-04) ─────────────────────────────────── */
+#dc-roster-week-title {
+	margin: 0 0 var(--dc-space-2);
+	font-size: var(--dc-fs-lg);
+}
+.dc-week-teacher {
+	margin: 0 0 var(--dc-space-4);
+	font-size: var(--dc-fs-sm);
+	color: var(--dc-muted);
+}
+.dc-week-section {
+	margin-bottom: var(--dc-space-5);
+	min-width: 0;
+}
+.dc-week-subtitle {
+	margin: 0 0 var(--dc-space-3);
+	font-size: var(--dc-fs-md);
+	font-weight: 700;
+}
+.dc-week-table th,
+.dc-week-table td {
+	font-size: var(--dc-fs-sm);
+}
+.dc-week-summary-table td {
+	text-align: right;
+	font-variant-numeric: var(--dc-tab-num);
+}
+.dc-week-summary-table th.dc-table__rowhead {
+	text-align: left;
+}
+.dc-week-muted {
+	color: var(--dc-muted);
+}
+.dc-week-off {
+	color: var(--dc-muted);
+	font-size: var(--dc-fs-xs);
+	font-weight: 600;
+}
+.dc-week-lines {
+	margin: 0;
+	padding-inline-start: var(--dc-space-4);
+}
+.dc-week-lines li {
+	margin: 0 0 var(--dc-space-1);
+}
+.dc-week-diff--neg {
+	background: color-mix(in srgb, var(--color-element-error, #ba1b1b) 14%, var(--color-main-background, #fff));
+}
+.dc-week-diff--pos {
+	background: color-mix(in srgb, var(--color-element-success, #2e7d32) 14%, var(--color-main-background, #fff));
+}
+.dc-week-loading,
+.dc-week-error,
+.dc-week-empty {
+	padding: var(--dc-space-5) var(--dc-space-4);
+	text-align: center;
+}
+.dc-week-error__text {
+	margin: 0 0 var(--dc-space-3);
+}
+@media print {
+	/* NH-01 thin slice (BQ-2): browser print of the Week view — hide the
+	   app chrome and view controls, keep both tables full-width. The
+	   audited snapshot-hash print stays out of scope. */
+	#app-navigation,
+	#dc-roster-assignments-section .dc-section__controls,
+	.dc-roster-view-toggle {
+		display: none !important;
+	}
+	#dc-roster-week-panel .dc-week-section {
+		break-inside: avoid;
+	}
+	#dc-roster-week-panel .dc-week-table {
+		width: 100%;
+		font-size: var(--dc-fs-sm);
+	}
 }

@@ -1768,6 +1768,20 @@ OC.L10N.register(
 	"{unlinked} of {total} active employees have no linked Nextcloud account — absences for them stay in DutyCheck until accounts are linked on the Employees page." : "{unlinked} z {total} aktywnych pracowników nie ma połączonego konta Nextcloud — ich nieobecności pozostają w DutyCheck do czasu połączenia kont na stronie Pracownicy.",
 	"{used} of {total} seats used" : "Zastosowano gniazda {used} z {total}",
 	"“Must fix” issues block publishing." : "Problemy „Wymaga naprawy” blokują publikację.",
-	"If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role." : "Jeśli uważają Państwo, że to pomyłka, skontaktuj się z administratorem DutyCheck i poproś o rolę planisty lub pracownika."
+	"If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role." : "Jeśli uważają Państwo, że to pomyłka, skontaktuj się z administratorem DutyCheck i poproś o rolę planisty lub pracownika.",
+	"Weekly target (h)" : "Weekly target (h)",
+	"Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target." : "Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target.",
+	"Week" : "Week",
+	"Week overview" : "Week overview",
+	"People and rooms at a glance — totals update as you plan." : "People and rooms at a glance — totals update as you plan.",
+	"Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target." : "Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target.",
+	"Off" : "Off",
+	"people" : "people",
+	"Room occupancy" : "Room occupancy",
+	"Room total" : "Room total",
+	"Week (h)" : "Week (h)",
+	"Soll (h)" : "Soll (h)",
+	"Diff (h)" : "Diff (h)",
+	"Week overview could not be loaded." : "Week overview could not be loaded."
 	}
 );

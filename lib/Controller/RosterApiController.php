@@ -66,6 +66,7 @@ class RosterApiController extends Controller
 		private ?\OCA\DutyCheck\Service\StandbyCategoryService $standbyCategories = null,
 		private ?\OCA\DutyCheck\Service\SelfServiceSettingsService $selfService = null,
 		private ?\OCA\DutyCheck\Service\TckRoundLinkService $tckRounds = null,
+		private ?\OCA\DutyCheck\Service\WeekOverviewService $weekOverviewSvc = null,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -349,6 +350,24 @@ class RosterApiController extends Controller
 			$this->access->requirePlannerOrAdmin($userId);
 			$this->roster->assertPeriodCompanyAccess($userId, $id);
 			return new DataResponse(['ok' => true, 'data' => $this->roster->periodAudit($id)]);
+		} catch (Throwable $e) {
+			return ApiJsonErrorResponse::fromThrowable($e);
+		}
+	}
+
+	/**
+	 * Week view aggregation (FM-02): Soll vs planned per employee×week plus
+	 * location occupancy lines. Read-only; company-scoped like the roster
+	 * grid (no write-scope location filter on reads).
+	 */
+	#[NoAdminRequired]
+	public function weekOverview(int $id): DataResponse
+	{
+		try {
+			$userId = $this->access->currentUserId();
+			$this->access->requirePlannerOrAdmin($userId);
+			$service = $this->weekOverviewSvc ?? throw new \RuntimeException('WEEK_OVERVIEW_UNAVAILABLE');
+			return new DataResponse(['ok' => true, 'data' => $service->overview($id, $userId)]);
 		} catch (Throwable $e) {
 			return ApiJsonErrorResponse::fromThrowable($e);
 		}
@@ -1157,11 +1176,18 @@ class RosterApiController extends Controller
 				return ApiJsonErrorResponse::fromThrowable(new \InvalidArgumentException('SCHEMA_NOT_READY'));
 			}
 			$params = ApiMutationParams::all($this->request);
-			$data = $this->roster->createEmployee([
+			$payload = [
 				'displayName' => $params['displayName'] ?? null,
 				'linkedUserId' => $params['linkedUserId'] ?? null,
 				'active' => $params['active'] ?? null,
-			], $userId);
+			];
+			// FM-01: forward the flat weekly target only when the client
+			// actually sent it — absent means "leave unchanged", present
+			// (even empty) means "set/clear".
+			if (array_key_exists('weeklyTargetHours', $params)) {
+				$payload['weeklyTargetHours'] = $params['weeklyTargetHours'];
+			}
+			$data = $this->roster->createEmployee($payload, $userId);
 			return new DataResponse(['ok' => true, 'data' => $data]);
 		} catch (\InvalidArgumentException $e) {
 			return ApiJsonErrorResponse::fromThrowable($e);
@@ -1180,11 +1206,18 @@ class RosterApiController extends Controller
 				return ApiJsonErrorResponse::fromThrowable(new \InvalidArgumentException('SCHEMA_NOT_READY'));
 			}
 			$params = ApiMutationParams::all($this->request);
-			$data = $this->roster->updateEmployee($id, [
+			$payload = [
 				'displayName' => $params['displayName'] ?? null,
 				'linkedUserId' => $params['linkedUserId'] ?? null,
 				'active' => $params['active'] ?? null,
-			], $userId);
+			];
+			// FM-01: forward the flat weekly target only when the client
+			// actually sent it — absent means "leave unchanged", present
+			// (even empty) means "set/clear".
+			if (array_key_exists('weeklyTargetHours', $params)) {
+				$payload['weeklyTargetHours'] = $params['weeklyTargetHours'];
+			}
+			$data = $this->roster->updateEmployee($id, $payload, $userId);
 			return new DataResponse(['ok' => true, 'data' => $data]);
 		} catch (\InvalidArgumentException $e) {
 			return ApiJsonErrorResponse::fromThrowable($e);

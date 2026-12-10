@@ -302,6 +302,15 @@ class Application extends App implements IBootstrap
 			);
 		});
 		$context->registerService(RotationAnchorService::class, fn (): RotationAnchorService => new RotationAnchorService());
+		$context->registerService(\OCA\DutyCheck\Service\WeekOverviewService::class, function ($c): \OCA\DutyCheck\Service\WeekOverviewService {
+			return new \OCA\DutyCheck\Service\WeekOverviewService(
+				$c->query(\OCP\IDBConnection::class),
+				$c->query(\OCA\DutyCheck\Service\CompanyService::class),
+				$c->query(ApiRateLimitService::class),
+				$c->query(RotationAnchorService::class),
+				$c->query(\OCP\IL10N::class),
+			);
+		});
 		$context->registerService(PeriodLockService::class, function ($c): PeriodLockService {
 			return new PeriodLockService($c->query(\OCP\IDBConnection::class));
 		});

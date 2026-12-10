@@ -1825,6 +1825,21 @@
 		"{title}: {have} of {need} staff ({time})": "{title}：{have}/{need} 人（{time}）",
 		"{unlinked} of {total} active employees have no linked Nextcloud account — absences for them stay in DutyCheck until accounts are linked on the Employees page.": "{unlinked} 名（共 {total} 名在職員工）未關聯 Nextcloud 帳號——在“員工”頁關聯帳號前，他們的缺勤留在 DutyCheck。",
 		"{used} of {total} seats used": "已用 {used}/{total} 席位",
-		"“Must fix” issues block publishing.": "“必須修復”問題阻止釋出。"
+		"“Must fix” issues block publishing.": "“必須修復”問題阻止釋出。",
+		"If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role.": "If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role.",
+		"Weekly target (h)": "Weekly target (h)",
+		"Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target.": "Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target.",
+		"Week": "Week",
+		"Week overview": "Week overview",
+		"People and rooms at a glance — totals update as you plan.": "People and rooms at a glance — totals update as you plan.",
+		"Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target.": "Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target.",
+		"Off": "Off",
+		"people": "people",
+		"Room occupancy": "Room occupancy",
+		"Room total": "Room total",
+		"Week (h)": "Week (h)",
+		"Soll (h)": "Soll (h)",
+		"Diff (h)": "Diff (h)",
+		"Week overview could not be loaded.": "Week overview could not be loaded."
 	}
 }

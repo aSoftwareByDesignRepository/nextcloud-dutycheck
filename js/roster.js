@@ -2067,17 +2067,38 @@
 		}
 	}
 
+	let weekFocusPreservationInstalled = false;
+
+	/* FM-03: the async Week swap rebuilds its container; install the shared
+	   focus-preservation watcher once (idempotent there too) so focus
+	   survives the rebuild instead of falling to <body>. */
+	function ensureWeekFocusPreservation() {
+		if (weekFocusPreservationInstalled) {
+			return;
+		}
+		weekFocusPreservationInstalled = true;
+		if (window.CheckFocusPreservation && typeof window.CheckFocusPreservation.install === 'function') {
+			window.CheckFocusPreservation.install({ prefix: 'dc' });
+		}
+	}
+
 	function applyRosterViewChrome(view) {
-		gridState.view = view === 'list' ? 'list' : 'grid';
+		const previousView = gridState.view;
+		gridState.view = view === 'list' ? 'list' : (view === 'week' ? 'week' : 'grid');
 		const gridWrap = document.getElementById('dc-roster-grid-wrap');
 		const listPanel = document.getElementById('dc-roster-list-panel');
+		const weekPanel = document.getElementById('dc-roster-week-panel');
 		const gridBtn = document.getElementById('dc-roster-view-grid');
 		const listBtn = document.getElementById('dc-roster-view-list');
+		const weekBtn = document.getElementById('dc-roster-view-week');
 		if (gridWrap) {
 			gridWrap.hidden = gridState.view !== 'grid';
 		}
 		if (listPanel) {
 			listPanel.hidden = gridState.view !== 'list';
+		}
+		if (weekPanel) {
+			weekPanel.hidden = gridState.view !== 'week';
 		}
 		if (gridBtn) {
 			gridBtn.setAttribute('aria-pressed', gridState.view === 'grid' ? 'true' : 'false');
@@ -2085,10 +2106,32 @@
 		if (listBtn) {
 			listBtn.setAttribute('aria-pressed', gridState.view === 'list' ? 'true' : 'false');
 		}
+		if (weekBtn) {
+			weekBtn.setAttribute('aria-pressed', gridState.view === 'week' ? 'true' : 'false');
+		}
+		if (gridState.view === 'week' && previousView !== 'week') {
+			document.getElementById('dc-roster-week-title')?.focus();
+		} else if (gridState.view !== 'week' && previousView === 'week') {
+			const active = document.activeElement;
+			if (weekPanel && active && typeof weekPanel.contains === 'function' && weekPanel.contains(active)) {
+				weekBtn?.focus();
+			}
+		}
+	}
+
+	function reloadWeekViewIfActive() {
+		if (gridState.view === 'week') {
+			void window.DutyCheckRosterWeek?.load(selectedPeriodId());
+		}
 	}
 
 	function setRosterView(view) {
 		applyRosterViewChrome(view);
+		if (gridState.view === 'week') {
+			ensureWeekFocusPreservation();
+			void window.DutyCheckRosterWeek?.load(selectedPeriodId());
+			return;
+		}
 		window.requestAnimationFrame(() => {
 			if (gridState.view === 'list') {
 				paintListWindow({ force: true });
@@ -3151,6 +3194,7 @@
 		updateLocationTimezoneHint();
 		refreshAssignmentFormEligibility();
 		renderAssignments(data.assignments || []);
+		window.DutyCheckRosterWeek?.refreshNoteDatalist(state.assignments);
 		renderConflicts(data.conflicts || []);
 		renderSetupCallout(data);
 		updateAddAssignmentControl();
@@ -3193,6 +3237,7 @@
 			const response = await Api.get('/apps/dutycheck/api/roster', { periodId });
 			if (!isCurrent()) return null;
 			render(response?.data || {});
+			reloadWeekViewIfActive();
 			updateUrlPeriodId(response?.data?.selectedPeriodId || null);
 			void loadRosterSignals(response?.data || {}, isCurrent);
 			void loadCoverageStrip(response?.data?.selectedPeriodId, isCurrent);
@@ -3205,6 +3250,7 @@
 					const fallback = await Api.get('/apps/dutycheck/api/roster', {});
 					if (!isCurrent()) return null;
 					render(fallback?.data || {});
+					reloadWeekViewIfActive();
 					updateUrlPeriodId(fallback?.data?.selectedPeriodId || null);
 					void loadRosterSignals(fallback?.data || {}, isCurrent);
 					void loadCoverageStrip(fallback?.data?.selectedPeriodId, isCurrent);
@@ -4050,6 +4096,7 @@
 		wireRosterVirtualization();
 		document.getElementById('dc-roster-view-grid')?.addEventListener('click', () => setRosterView('grid'));
 		document.getElementById('dc-roster-view-list')?.addEventListener('click', () => setRosterView('list'));
+		document.getElementById('dc-roster-view-week')?.addEventListener('click', () => setRosterView('week'));
 		document.getElementById('dc-roster-bulk-clear')?.addEventListener('click', () => {
 			gridState.selected.clear();
 			syncVisibleGridChrome();

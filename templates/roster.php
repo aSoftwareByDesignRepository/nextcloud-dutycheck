@@ -140,6 +140,7 @@ foreach (\OCA\DutyCheck\Service\RosterService::rosterApiConflictMessageKeys() as
 			<div class="dc-roster-view-toggle" role="group" aria-label="<?php p($l->t('Roster view')); ?>">
 				<button type="button" class="button" id="dc-roster-view-grid" aria-pressed="true"><?php p($l->t('Grid')); ?></button>
 				<button type="button" class="button" id="dc-roster-view-list" aria-pressed="false"><?php p($l->t('List')); ?></button>
+				<button type="button" class="button" id="dc-roster-view-week" aria-pressed="false"><?php p($l->t('Week')); ?></button>
 			</div>
 			<button type="button" class="button" id="dc-roster-suggest-fill"
 				aria-describedby="dc-roster-suggest-fill-desc">
@@ -221,6 +222,11 @@ foreach (\OCA\DutyCheck\Service\RosterService::rosterApiConflictMessageKeys() as
 			<p id="dc-roster-empty-add-hint" class="dc-roster-empty-state__hint"></p>
 		</div>
 		</div>
+	</div>
+	<div id="dc-roster-week-panel" hidden>
+		<h3 id="dc-roster-week-title" tabindex="-1"><?php p($l->t('Week overview')); ?></h3>
+		<p class="dc-week-teacher"><?php p($l->t('People and rooms at a glance — totals update as you plan.')); ?></p>
+		<div id="dc-roster-week-body"></div>
 	</div>
 </section>
 
@@ -458,7 +464,8 @@ foreach (\OCA\DutyCheck\Service\RosterService::rosterApiConflictMessageKeys() as
 			</div>
 			<div class="dc-field dc-field--roster-note">
 				<label class="dc-field__label" for="dc-assignment-note"><?php p($l->t('Note (optional)')); ?></label>
-				<input id="dc-assignment-note" type="text" name="note" class="dc-input" maxlength="512" autocomplete="off">
+				<input id="dc-assignment-note" type="text" name="note" class="dc-input" maxlength="512" autocomplete="off" list="dc-assignment-note-list">
+				<datalist id="dc-assignment-note-list"></datalist>
 			</div>
 			<div class="dc-field dc-field--roster-note" id="dc-assignment-tck-round-field" hidden>
 				<label class="dc-field__label" for="dc-assignment-tck-round"><?php p($l->t('TourCheck round (optional)')); ?></label>

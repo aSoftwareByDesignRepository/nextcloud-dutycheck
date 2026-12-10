@@ -1767,6 +1767,21 @@ OC.L10N.register(
 	"{title}: {have} of {need} staff ({time})" : "{title} : {have} sur {need} personnes ({time})",
 	"{unlinked} of {total} active employees have no linked Nextcloud account — absences for them stay in DutyCheck until accounts are linked on the Employees page." : "{unlinked} des {total} employés actifs n'ont pas de compte Nextcloud lié — les absences pour eux restent dans DutyCheck jusqu'à ce que les comptes soient liés sur la page Employés.",
 	"{used} of {total} seats used" : "{used} sièges utilisés sur {total}",
-	"“Must fix” issues block publishing." : "Les problèmes « À corriger obligatoirement » bloquent la publication."
+	"“Must fix” issues block publishing." : "Les problèmes « À corriger obligatoirement » bloquent la publication.",
+	"If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role." : "If you believe this is a mistake, contact your DutyCheck administrator and ask for the planner or worker role.",
+	"Weekly target (h)" : "Weekly target (h)",
+	"Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target." : "Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target.",
+	"Week" : "Week",
+	"Week overview" : "Week overview",
+	"People and rooms at a glance — totals update as you plan." : "People and rooms at a glance — totals update as you plan.",
+	"Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target." : "Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target.",
+	"Off" : "Off",
+	"people" : "people",
+	"Room occupancy" : "Room occupancy",
+	"Room total" : "Room total",
+	"Week (h)" : "Week (h)",
+	"Soll (h)" : "Soll (h)",
+	"Diff (h)" : "Diff (h)",
+	"Week overview could not be loaded." : "Week overview could not be loaded."
 	}
 );

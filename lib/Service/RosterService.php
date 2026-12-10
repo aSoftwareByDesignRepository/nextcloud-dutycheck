@@ -2432,7 +2432,12 @@ class RosterService
 	public function listEmployeeCatalog(?string $actorUserId = null): array
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('id', 'display_name', 'linked_user_id', 'active', 'created_at')
+		$hasWeeklyTarget = SchemaProbe::hasColumn($this->db, 'dc_employees', 'weekly_target_minutes');
+		$select = ['id', 'display_name', 'linked_user_id', 'active', 'created_at'];
+		if ($hasWeeklyTarget) {
+			$select[] = 'weekly_target_minutes';
+		}
+		$qb->select(...$select)
 			->from('dc_employees')
 			->orderBy('display_name', 'ASC');
 		if ($actorUserId !== null && $this->companies !== null) {
@@ -2445,6 +2450,9 @@ class RosterService
 			'linkedUserId' => $r['linked_user_id'] !== null ? (string) $r['linked_user_id'] : null,
 			'active' => (int) $r['active'] === 1,
 			'createdAt' => (string) $r['created_at'],
+			'weeklyTargetMinutes' => $hasWeeklyTarget && ($r['weekly_target_minutes'] ?? null) !== null
+				? (int) $r['weekly_target_minutes']
+				: null,
 		], $rows);
 	}
 
@@ -2474,6 +2482,7 @@ class RosterService
 		$linkedUserId = $this->normalizeLinkedUserId($payload['linkedUserId'] ?? null);
 		$displayName = $this->resolveDisplayNameFromPayload($payload, $linkedUserId);
 		$active = $this->toActiveFlag($payload['active'] ?? 1);
+		$weeklyTargetMinutes = self::weeklyTargetMinutesFromHours($payload['weeklyTargetHours'] ?? null);
 
 		$this->assertEmployeeDisplayNameUnique($displayName);
 		$this->assertLinkedUserUnique($linkedUserId, null);
@@ -2485,6 +2494,9 @@ class RosterService
 			'active' => $qb->createNamedParameter($active, IQueryBuilder::PARAM_INT),
 			'created_at' => $qb->createNamedParameter($this->now()),
 		];
+		if (SchemaProbe::hasColumn($this->db, 'dc_employees', 'weekly_target_minutes')) {
+			$values['weekly_target_minutes'] = $qb->createNamedParameter($weeklyTargetMinutes, IQueryBuilder::PARAM_INT);
+		}
 		if ($this->companies !== null && $this->companies->schemaReady() && $actorUserId !== null) {
 			$values['company_id'] = $qb->createNamedParameter(
 				$this->companies->writeCompanyIdFor($actorUserId),
@@ -2531,6 +2543,20 @@ class RosterService
 			->set('linked_user_id', $qb->createNamedParameter($linkedUserId))
 			->set('active', $qb->createNamedParameter($active, IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		// FM-01: weeklyTargetHours present (even empty) rewrites the flat
+		// target — empty/null clears to NULL; absent key preserves (old
+		// clients that never send the field must not wipe a saved target).
+		// Validation runs whenever the key is present, column or not.
+		$weeklyTargetMinutes = array_key_exists('weeklyTargetHours', $payload)
+			? self::weeklyTargetMinutesFromHours($payload['weeklyTargetHours'])
+			: null;
+		if (array_key_exists('weeklyTargetHours', $payload)
+			&& SchemaProbe::hasColumn($this->db, 'dc_employees', 'weekly_target_minutes')) {
+			$qb->set(
+				'weekly_target_minutes',
+				$qb->createNamedParameter($weeklyTargetMinutes, IQueryBuilder::PARAM_INT),
+			);
+		}
 		try {
 			$qb->executeStatement();
 		} catch (Throwable $e) {
@@ -3099,7 +3125,12 @@ class RosterService
 	private function listEmployees(?string $actorUserId = null): array
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('id', 'display_name', 'linked_user_id')
+		$hasWeeklyTarget = SchemaProbe::hasColumn($this->db, 'dc_employees', 'weekly_target_minutes');
+		$select = ['id', 'display_name', 'linked_user_id'];
+		if ($hasWeeklyTarget) {
+			$select[] = 'weekly_target_minutes';
+		}
+		$qb->select(...$select)
 			->from('dc_employees')
 			->where($qb->expr()->eq('active', $qb->createNamedParameter(1, IQueryBuilder::PARAM_INT)))
 			->orderBy('display_name', 'ASC');
@@ -3107,13 +3138,16 @@ class RosterService
 			$this->companies->restrictQuery($qb, 'company_id', $actorUserId);
 		}
 		$rows = $qb->executeQuery()->fetchAll();
-		return array_map(static function (array $r): array {
+		return array_map(static function (array $r) use ($hasWeeklyTarget): array {
 			$link = $r['linked_user_id'];
 			$linkStr = $link !== null ? trim((string) $link) : '';
 			return [
 				'id' => (int) $r['id'],
 				'name' => (string) $r['display_name'],
 				'linkedUserId' => $linkStr !== '' ? $linkStr : null,
+				'weeklyTargetMinutes' => $hasWeeklyTarget && ($r['weekly_target_minutes'] ?? null) !== null
+					? (int) $r['weekly_target_minutes']
+					: null,
 			];
 		}, $rows);
 	}
@@ -5336,6 +5370,37 @@ class RosterService
 			return 0;
 		}
 		throw new \InvalidArgumentException('INVALID_ACTIVE_FLAG');
+	}
+
+	/**
+	 * FM-01 (Weekly Plan Overview): normalize the optional flat weekly target
+	 * from hours to minutes. Absent/null/empty clears the target (NULL —
+	 * "no target", never 0). Valid range: 0 < h ≤ 168, step 0.5. Anything
+	 * else is a field-level WEEKLY_TARGET_RANGE rejection.
+	 */
+	public static function weeklyTargetMinutesFromHours(mixed $raw): ?int
+	{
+		if ($raw === null) {
+			return null;
+		}
+		if (is_string($raw)) {
+			$raw = trim($raw);
+			if ($raw === '') {
+				return null;
+			}
+		}
+		if (!is_int($raw) && !is_float($raw) && !(is_string($raw) && is_numeric($raw))) {
+			throw new \InvalidArgumentException('WEEKLY_TARGET_RANGE');
+		}
+		$hours = (float) $raw;
+		if (!is_finite($hours) || $hours <= 0.0 || $hours > 168.0) {
+			throw new \InvalidArgumentException('WEEKLY_TARGET_RANGE');
+		}
+		$halfSteps = $hours * 2;
+		if (abs($halfSteps - round($halfSteps)) > 1e-9) {
+			throw new \InvalidArgumentException('WEEKLY_TARGET_RANGE');
+		}
+		return (int) round($hours * 60);
 	}
 
 	private function validateTimezone(string $timezone): string

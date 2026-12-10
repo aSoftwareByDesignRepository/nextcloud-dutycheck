@@ -48,6 +48,33 @@
 		return form?.elements?.namedItem?.('displayName') ?? form?.displayName ?? null;
 	}
 
+	function weeklyTargetInput() {
+		const form = document.getElementById('dc-employee-form');
+		return form?.elements?.namedItem?.('weeklyTargetHours') ?? form?.weeklyTargetHours ?? null;
+	}
+
+	/* Inline field error (field-errors recipe): paint aria-invalid +
+	   the .dc-field__error slot; empty message clears both. Editing the
+	   field clears the mark without a re-submit (wireFieldClearOnEdit idiom
+	   from _shared/field-errors, same as js/agent-access.js). */
+	function weeklyTargetFieldError(message) {
+		const input = weeklyTargetInput();
+		const slot = document.getElementById('dc-employee-weekly-target-error');
+		if (message) {
+			input?.setAttribute('aria-invalid', 'true');
+			if (slot) {
+				slot.textContent = message;
+				slot.hidden = false;
+			}
+		} else {
+			input?.removeAttribute('aria-invalid');
+			if (slot) {
+				slot.textContent = '';
+				slot.hidden = true;
+			}
+		}
+	}
+
 	/** Fill the name field only when empty — never overwrite a planner's manual entry. */
 	function maybeAutoFillDisplayNameFromUser(user) {
 		const input = employeeNameInput();
@@ -312,6 +339,11 @@
 		const form = document.getElementById('dc-employee-form');
 		if (!form) return;
 		form.displayName.value = row.displayName || '';
+		const weeklyInput = form.elements?.namedItem?.('weeklyTargetHours') ?? form.weeklyTargetHours;
+		if (weeklyInput) {
+			weeklyInput.value = row.weeklyTargetMinutes != null ? String(row.weeklyTargetMinutes / 60) : '';
+		}
+		weeklyTargetFieldError('');
 		const linkedUserId = String(row.linkedUserId || '');
 		if (linkedUserId) {
 			const known = directoryUserMap.get(linkedUserId);
@@ -473,6 +505,7 @@
 				nameInput.value = displayName;
 			}
 			const submitBtn = form.querySelector('button[type="submit"]');
+			weeklyTargetFieldError('');
 			form.dataset.dcBusy = '1';
 			if (submitBtn) {
 				submitBtn.disabled = true;
@@ -483,9 +516,15 @@
 					displayName,
 					linkedUserId: String(formData.get('linkedUserId') || ''),
 					active: formData.has('active') ? '1' : '0',
+					weeklyTargetHours: String(formData.get('weeklyTargetHours') ?? '').trim(),
 				}, editingId);
 			} catch (err) {
 				const code = String(err?.code || err?.payload?.error?.code || '');
+				if (code === 'WEEKLY_TARGET_RANGE') {
+					weeklyTargetFieldError(t('dutycheck', 'Weekly target must be between 0.5 and 168 hours in steps of 0.5 — or leave it empty for no target.'));
+					weeklyTargetInput()?.focus();
+					return;
+				}
 				if (code === 'INVALID_LINKED_USER') {
 					Msg.announce(t('dutycheck', 'The selected user could not be linked. Pick another account.'), 'error');
 					return;
@@ -516,5 +555,6 @@
 			}
 		});
 		document.getElementById('dc-employee-form-reset')?.addEventListener('click', resetForm);
+		weeklyTargetInput()?.addEventListener('input', () => weeklyTargetFieldError(''));
 	});
 })();

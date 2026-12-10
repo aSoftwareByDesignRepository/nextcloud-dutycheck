@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\DutyCheck\Tests\Unit\Service;
 
+use OCA\DutyCheck\Db\SchemaProbe;
 use OCA\DutyCheck\Service\RosterService;
 use OCA\DutyCheck\Tests\Unit\Support\IntegrationQueryBuilderTrait;
 use OCP\DB\QueryBuilder\IQueryBuilder;
@@ -11,10 +12,29 @@ use OCP\IDBConnection;
 use OCP\IUser;
 use OCP\IUserManager;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 class RosterServiceEmployeeDisplayNameTest extends TestCase
 {
 	use IntegrationQueryBuilderTrait;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+		SchemaProbe::resetCache();
+		$ref = new ReflectionClass(SchemaProbe::class);
+		$prop = $ref->getProperty('columnCache');
+		// Seed so hasColumn() does not consume one builder from the
+		// sequence-based getQueryBuilder() queues below (createEmployee's
+		// FM-01 weekly-target probe would otherwise steal the catalog QB).
+		$prop->setValue(null, ['dc_employees.weekly_target_minutes' => false]);
+	}
+
+	protected function tearDown(): void
+	{
+		SchemaProbe::resetCache();
+		parent::tearDown();
+	}
 
 	public function testCreateEmployeeDerivesDisplayNameFromLinkedUserWhenOmitted(): void
 	{

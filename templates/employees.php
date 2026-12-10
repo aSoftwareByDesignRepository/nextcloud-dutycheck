@@ -77,6 +77,16 @@ include __DIR__ . '/common/page-start.php';
 				<?php p($l->t('Filled automatically when you link an account; edit if needed.')); ?>
 			</p>
 		</div>
+		<div class="dc-field dc-field--employee-weekly-target">
+			<label class="dc-field__label" for="dc-employee-weekly-target"><?php p($l->t('Weekly target (h)')); ?></label>
+			<input id="dc-employee-weekly-target" type="number" name="weeklyTargetHours" class="dc-input dc-input--num"
+				min="0.5" max="168" step="0.5" inputmode="decimal"
+				aria-describedby="dc-employee-weekly-target-hint dc-employee-weekly-target-error">
+			<p id="dc-employee-weekly-target-hint" class="dc-field__hint">
+				<?php p($l->t('Optional flat weekly target for the Week view (e.g. 30). Leave empty for no target.')); ?>
+			</p>
+			<p class="dc-field__error" id="dc-employee-weekly-target-error" role="alert" hidden></p>
+		</div>
 		<div class="dc-field dc-field--employee-active">
 			<span class="dc-field__label" id="dc-employee-active-label"><?php p($l->t('Status')); ?></span>
 			<label class="dc-checkbox" for="dc-employee-active" aria-labelledby="dc-employee-active-label">

@@ -427,6 +427,8 @@ class PageController extends Controller
 		}
 		if ($template === 'roster') {
 			Util::addScript(Application::APP_ID, 'common/virtual-window');
+			Util::addScript(Application::APP_ID, 'common/focus-preservation');
+			Util::addScript(Application::APP_ID, 'roster-week');
 		}
 		if (in_array($template, ['employees', 'locations', 'absences'], true)) {
 			Util::addScript(Application::APP_ID, 'common/virtual-window');

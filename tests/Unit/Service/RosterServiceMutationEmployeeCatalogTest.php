@@ -28,7 +28,14 @@ final class RosterServiceMutationEmployeeCatalogTest extends TestCase
 		SchemaProbe::resetCache();
 		$ref = new ReflectionClass(SchemaProbe::class);
 		$prop = $ref->getProperty('columnCache');
-		$prop->setValue(null, ['dc_employees.company_id' => true]);
+		// Seeded so hasColumn() never issues a probe query that would consume
+		// one builder from the sequence-based rosterDb() queues. The weekly
+		// target column (FM-01) is absent in this fake schema, matching the
+		// pre-FM-01 insert payloads asserted below.
+		$prop->setValue(null, [
+			'dc_employees.company_id' => true,
+			'dc_employees.weekly_target_minutes' => false,
+		]);
 	}
 
 	protected function tearDown(): void
@@ -69,6 +76,7 @@ final class RosterServiceMutationEmployeeCatalogTest extends TestCase
 				'linkedUserId' => '88',
 				'active' => true,
 				'createdAt' => '20260101',
+				'weeklyTargetMinutes' => null, // FM-01: no column in this fake schema
 			],
 			[
 				'id' => 4,
@@ -76,6 +84,7 @@ final class RosterServiceMutationEmployeeCatalogTest extends TestCase
 				'linkedUserId' => null,
 				'active' => false,
 				'createdAt' => '2026-01-02 00:00:00',
+				'weeklyTargetMinutes' => null,
 			],
 		], $service->listEmployeeCatalog(null));
 	}

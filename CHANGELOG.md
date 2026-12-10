@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.18 - 2026-12-09
+
+### Added
+
+- Week view on the roster page: a third toggle beside Grid/List shows hours
+  per person per day, week total, Soll and signed diff, plus a room
+  occupancy section (who occupies which room when, with per-room person-hour
+  totals). Totals update as you plan; absent days are marked "Off"/"frei"
+- `GET /api/periods/{id}/week-overview` aggregation endpoint (company-scoped
+  like the roster grid; constant query count, planner-or-admin)
+- optional flat weekly target ("Weekly target (h)") on the Employees page,
+  stored as `dc_employees.weekly_target_minutes` (migration Version1023);
+  contract/rotation-pattern targets still outrank the flat value
+- assignment note field suggests previously used notes via a datalist
+- browser-print layout for the Week view (no more app chrome on paper)
+
 ## 0.3.17 - 2026-12-07
 
 ### Added
