@@ -6319,8 +6319,22 @@ tr.dc-my-roster__row--standby > td {
 	padding: var(--dc-space-5) var(--dc-space-4);
 	text-align: center;
 }
+.dc-week-loading__text,
 .dc-week-error__text {
 	margin: 0 0 var(--dc-space-3);
+}
+.dc-week-retry,
+.dc-week-add {
+	min-height: var(--dc-touch);
+	margin-top: var(--dc-space-1);
+}
+.dc-week-occupancy-table td {
+	vertical-align: top;
+}
+.dc-week-occupancy-table tfoot td,
+.dc-week-occupancy-table tfoot th {
+	font-weight: 700;
+	border-top: 1px solid var(--dc-border-strong);
 }
 @media print {
 	/* NH-01 thin slice (BQ-2): browser print of the Week view — hide the

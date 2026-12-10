@@ -147,7 +147,8 @@
 		section.appendChild(heading);
 
 		const wrap = el('div', 'dc-table-wrap');
-		const table = el('table', 'dc-table dc-table--cards dc-week-table dc-week-summary-table');
+		const table = el('table');
+		table.className = 'dc-table dc-table--cards dc-week-table dc-week-summary-table';
 		table.setAttribute('aria-labelledby', headingId);
 
 		const monday = parseDate(week.isoWeekStart);
@@ -238,7 +239,8 @@
 		}
 
 		const wrap = el('div', 'dc-table-wrap');
-		const table = el('table', 'dc-table dc-table--cards dc-week-table dc-week-occupancy-table');
+		const table = el('table');
+		table.className = 'dc-table dc-table--cards dc-week-table dc-week-occupancy-table';
 		table.setAttribute('aria-labelledby', headingId);
 
 		const thead = el('thead');

@@ -90,7 +90,7 @@ $urlsJson = htmlspecialchars(json_encode($urls, JSON_THROW_ON_ERROR | JSON_UNESC
 	<div id="dc-live-region" class="dc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 	<div id="dc-alert-region" class="dc-sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
 	<div id="app-content-wrapper" class="dc-shell">
-		<header class="dc-page-header" aria-labelledby="dc-page-title">
+		<header class="dc-page-header" role="group" aria-labelledby="dc-page-title">
 			<button type="button"
 				class="dc-nav-toggle"
 				id="dc-nav-toggle"

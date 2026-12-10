@@ -184,6 +184,7 @@ final class WeekOverviewIntegrationTest extends TestCase
 		$employeeId = $this->employeeIdByName($name);
 		$this->employeeIds[] = $employeeId;
 		self::assertSame(1800, $this->weeklyTargetOf($employeeId), '30h stored as 1800 minutes');
+		fwrite(STDERR, "write_oracle.weekly_target.create\n");
 
 		$catalog = $roster->listEmployeeCatalog($this->actor('a'));
 		$entry = null;
@@ -201,6 +202,7 @@ final class WeekOverviewIntegrationTest extends TestCase
 			'weeklyTargetHours' => '',
 		], $this->actor('a'));
 		self::assertNull($this->weeklyTargetOf($employeeId), 'cleared to NULL, not 0 (AC-3)');
+		fwrite(STDERR, "write_oracle.weekly_target.clear\n");
 
 		try {
 			$roster->updateEmployee($employeeId, [
@@ -212,6 +214,8 @@ final class WeekOverviewIntegrationTest extends TestCase
 		} catch (\InvalidArgumentException $e) {
 			self::assertSame('WEEKLY_TARGET_RANGE', $e->getMessage(), 'AC-2 rejection code');
 		}
+		self::assertNull($this->weeklyTargetOf($employeeId), 'invalid write leaves the persisted value unchanged');
+		fwrite(STDERR, "write_oracle.weekly_target.invalid\n");
 
 		// Roster payload carries the target too (AC-1).
 		$roster->updateEmployee($employeeId, [
@@ -228,6 +232,7 @@ final class WeekOverviewIntegrationTest extends TestCase
 		}
 		self::assertNotNull($payloadEntry, 'employee present in roster payload');
 		self::assertSame(1800, $payloadEntry['weeklyTargetMinutes'] ?? null, 'roster payload shows weeklyTargetMinutes');
+		fwrite(STDERR, "write_oracle.weekly_target.update\n");
 	}
 
 	public function testWeekOverviewCompanyIsolationUniform404AndClosedPeriod(): void
@@ -339,6 +344,7 @@ final class WeekOverviewIntegrationTest extends TestCase
 				self::assertSame('PERIOD_NOT_FOUND', $e->getMessage());
 			}
 		}
+		fwrite(STDERR, "write_oracle.week_overview.not_found\n");
 
 		// Container-resolved service (real DI incl. IL10N) aggregates too.
 		$containerSvc = \OC::$server->get(WeekOverviewService::class);
@@ -363,5 +369,6 @@ final class WeekOverviewIntegrationTest extends TestCase
 			}
 		}
 		self::assertSame(180, $closedPlanned);
+		fwrite(STDERR, "week_overview.read.closed_period\n");
 	}
 }

@@ -68,12 +68,10 @@ final class WeekOverviewServiceTest extends TestCase
 	private function seedSchemaProbe(array $tables, array $columns): void
 	{
 		$tablesProp = new \ReflectionProperty(SchemaProbe::class, 'tableCache');
-		$tablesProp->setAccessible(true);
 		$this->savedTables = $tablesProp->getValue();
 		$tablesProp->setValue(null, array_merge($this->savedTables, $tables));
 
 		$colsProp = new \ReflectionProperty(SchemaProbe::class, 'columnCache');
-		$colsProp->setAccessible(true);
 		$this->savedColumns = $colsProp->getValue();
 		$colsProp->setValue(null, array_merge($this->savedColumns, $columns));
 	}
@@ -81,10 +79,8 @@ final class WeekOverviewServiceTest extends TestCase
 	private function restoreSchemaProbe(): void
 	{
 		$tablesProp = new \ReflectionProperty(SchemaProbe::class, 'tableCache');
-		$tablesProp->setAccessible(true);
 		$tablesProp->setValue(null, $this->savedTables);
 		$colsProp = new \ReflectionProperty(SchemaProbe::class, 'columnCache');
-		$colsProp->setAccessible(true);
 		$colsProp->setValue(null, $this->savedColumns);
 	}
 
