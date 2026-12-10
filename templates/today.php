@@ -43,11 +43,11 @@ $dienstUrl = (string) ($urls['dienstTeamSettings'] ?? ($urls['settings'] ?? '#')
 		<div class="dc-field">
 			<label class="dc-field__label" for="dc-today-date"><?php p($l->t('Date')); ?></label>
 			<input id="dc-today-date" type="date" name="date" class="dc-input dc-input--date" required autocomplete="off">
-			<div class="dc-today__date-shortcuts" role="group" aria-label="<?php p($l->t('Quick date')); ?>">
-				<button type="button" class="button" id="dc-today-prev" aria-label="<?php p($l->t('Previous day')); ?>"><?php p($l->t('Yesterday')); ?></button>
-				<button type="button" class="button primary" id="dc-today-now" aria-label="<?php p($l->t('Today')); ?>"><?php p($l->t('Today')); ?></button>
-				<button type="button" class="button" id="dc-today-next" aria-label="<?php p($l->t('Next day')); ?>"><?php p($l->t('Tomorrow')); ?></button>
-			</div>
+		</div>
+		<div class="dc-today__date-shortcuts" role="group" aria-label="<?php p($l->t('Quick date')); ?>">
+			<button type="button" class="button" id="dc-today-prev" aria-label="<?php p($l->t('Previous day')); ?>"><?php p($l->t('Yesterday')); ?></button>
+			<button type="button" class="button primary" id="dc-today-now" aria-label="<?php p($l->t('Today')); ?>"><?php p($l->t('Today')); ?></button>
+			<button type="button" class="button" id="dc-today-next" aria-label="<?php p($l->t('Next day')); ?>"><?php p($l->t('Tomorrow')); ?></button>
 		</div>
 		<div class="dc-form-actions">
 			<button type="submit" class="button primary"><?php p($l->t('Show')); ?></button>

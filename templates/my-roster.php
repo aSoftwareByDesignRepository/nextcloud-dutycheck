@@ -172,11 +172,11 @@ $myAbsencesUrl = (string) ($urls['myAbsences'] ?? '#');
 		<div class="dc-field">
 			<label class="dc-field__label" for="dc-my-team-week"><?php p($l->t('Week starting')); ?></label>
 			<input id="dc-my-team-week" type="date" name="weekStart" class="dc-input dc-input--date" required autocomplete="off">
-			<div class="dc-today__date-shortcuts" role="group" aria-label="<?php p($l->t('Quick week')); ?>">
-				<button type="button" class="button" id="dc-my-team-prev" aria-label="<?php p($l->t('Previous week')); ?>"><?php p($l->t('Previous')); ?></button>
-				<button type="button" class="button primary" id="dc-my-team-now" aria-label="<?php p($l->t('This week')); ?>"><?php p($l->t('This week')); ?></button>
-				<button type="button" class="button" id="dc-my-team-next" aria-label="<?php p($l->t('Next week')); ?>"><?php p($l->t('Next')); ?></button>
-			</div>
+		</div>
+		<div class="dc-today__date-shortcuts" role="group" aria-label="<?php p($l->t('Quick week')); ?>">
+			<button type="button" class="button" id="dc-my-team-prev" aria-label="<?php p($l->t('Previous week')); ?>"><?php p($l->t('Previous')); ?></button>
+			<button type="button" class="button primary" id="dc-my-team-now" aria-label="<?php p($l->t('This week')); ?>"><?php p($l->t('This week')); ?></button>
+			<button type="button" class="button" id="dc-my-team-next" aria-label="<?php p($l->t('Next week')); ?>"><?php p($l->t('Next')); ?></button>
 		</div>
 		<div class="dc-form-actions">
 			<button type="submit" class="button primary"><?php p($l->t('Show team')); ?></button>

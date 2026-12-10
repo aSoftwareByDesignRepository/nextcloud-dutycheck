@@ -5263,11 +5263,7 @@ textarea {
 	display: flex;
 	flex-wrap: nowrap;
 	gap: var(--dc-space-2);
-	margin-top: var(--dc-space-2);
-	align-items: stretch;
-	clear: both;
-	position: relative;
-	z-index: 2;
+	align-items: center;
 	grid-column: 1 / -1;
 }
 .dc-field:has(> .dc-today__date-shortcuts) {
@@ -5284,7 +5280,7 @@ textarea {
 .dc-today__date-shortcuts .button {
 	min-height: var(--dc-touch);
 	min-width: 44px;
-	flex: 1 1 0;
+	flex: 0 0 auto;
 }
 
 @media (max-width: 639.98px) {
