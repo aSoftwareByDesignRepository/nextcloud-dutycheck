@@ -300,7 +300,7 @@
 		"Choose employee": "Wybierz pracownika",
 		"Choose exactly": "Wybierz dokładnie",
 		"Choose location": "Wybierz lokalizację",
-		"Choose which people may use %1$s. Only assigned users can sign in from their companion device.": "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze urządzenia towarzyszącego.",
+		"Choose which people may use %1$s. Only assigned users can sign in from their companion device.": "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze swojego urządzenia towarzyszącego.",
 		"Circuit breaker open — sync is paused. Try again later or check server logs.": "Wyłącznik automatyczny otwarty — synchronizacja jest wstrzymana. Spróbuj ponownie później lub sprawdź logi serwera.",
 		"Claim approved — assignment created.": "Roszczenie zatwierdzone — cesja została utworzona.",
 		"Claim rejected.": "Reklamacja odrzucona.",
