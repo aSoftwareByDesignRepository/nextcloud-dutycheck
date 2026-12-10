@@ -1,5 +1,5 @@
 {
-	"pluralForm": "nplurals=2; plural=(n > 1);",
+	"pluralForm": "nplurals=2; plural=(n != 1);",
 	"translations": {
 		" page first.": " primeiro.",
 		"%1$d of %2$d device slots in use.": "%1$d de %2$d lugares para dispositivos em uso.",
