@@ -81,6 +81,8 @@ body,
 	/* Interactive controls need >=3:1 (WCAG 1.4.11): maxcontrast is NC's own
 	   input border; --color-border / --dc-border stay surface-only. */
 	--dc-form-border: var(--color-border-maxcontrast, var(--dc-border-strong));
+	--dc-focus: 3px solid var(--color-primary-element);
+	--dc-focus-offset: 2px;
 	/* Prefer Nextcloud's AA-tested muted token (same approach as BudgetCheck).
 	   Fallback mixes against the background (not transparent) so secondary text
 	   still clears 4.5:1 on tinted surfaces across custom themes. */
