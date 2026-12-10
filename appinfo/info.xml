@@ -437,6 +437,7 @@ Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam
 			<step>OCA\DutyCheck\Repair\UninstallAgentTables</step>
 		</uninstall>
 		<pre-migration>
+			<step>OCA\DutyCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\DutyCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 </repair-steps>

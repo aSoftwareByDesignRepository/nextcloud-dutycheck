@@ -66,6 +66,7 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\INavigationManager;
 use OCP\L10N\IFactory;
 use OCP\User\Events\UserDeletedEvent;
+use OCA\DutyCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap
 {
@@ -78,6 +79,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerService(AccessControlService::class, function ($c): AccessControlService {
 			return new AccessControlService(
 				$c->query(\OCP\IDBConnection::class),
