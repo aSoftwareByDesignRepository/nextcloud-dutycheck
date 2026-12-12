@@ -75,7 +75,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL oder PostgreSQL
 	]]></description>
-	<summary lang="fr">Plannings de service clairs, sans conflits et prêts pour l'audit. Intégrés à votre Nextcloud</summary>
+	<summary lang="fr">Publiez des plannings de service dans votre Nextcloud sans chaos de tableurs et avec des conflits vérifiés avant publication</summary>
 	<summary lang="da">Klare, konfliktfri vagtplaner med revisionsspor: direkte i din Nextcloud</summary>
 	<summary lang="es">Planificaciones de turnos claras, sin conflictos y listas para auditoría. Integradas en tu Nextcloud</summary>
 	<summary lang="nl">Duidelijke, conflictvrije dienstroosters met audittrail: geïntegreerd in uw Nextcloud</summary>
@@ -85,38 +85,37 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 	<summary lang="nb">Klare, konfliktfrie vaktplaner med revisjonsspor: direkte i din Nextcloud</summary>
 	<summary lang="pt">Publique escalas sem caos de planilhas: conflitos verificados no seu Nextcloud</summary>
 	<description lang="fr"><![CDATA[
-# DutyCheck. Des plannings de service sur lesquels votre équipe peut compter
+# Planifiez les postes, repérez les conflits et publiez les plannings avec une piste d’audit.
 
-Marre des tableurs qui deviennent obsolètes dès la publication ? DutyCheck intègre la **planification des équipes dans Nextcloud** : un seul endroit pour les plannings, les absences et la traçabilité quand quelqu'un demande *« qui était de service cette nuit-là ? »*
+Construisez des plannings de service dans votre Nextcloud auto-hébergée avec DutyCheck. Ouvrez une période de planification, affectez des personnes à des lieux, voyez les blocages durs et les avertissements doux pendant l’édition, puis publiez, clôturez et conservez un instantané lorsque quelqu’un demande qui était de service.
 
-Installez l'application, ajoutez vos collaborateurs et lieux, ouvrez une période de planification et commencez à affecter les postes. L'interface est **simple dès le premier jour** et **stricte là où cela compte** (les conflits et règles de cycle de vie sont appliqués côté serveur, pas de mémoire).
+Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later).
 
-## Pourquoi les équipes essaient DutyCheck
+## Pourquoi les équipes l’installent
 
-- **Voir les problèmes avant de publier**: chevauchements et conflits de règles apparaissent pendant l'édition, pas après
-- **Un flux que tout le monde comprend**: ouvert → publié → clôturé, avec des états clairs
-- **Self-service pour le personnel**: les comptes liés consultent leur planning, demandent des absences et s'abonnent à un flux calendrier
-- **Prêt pour l'audit**: instantanés et journal d'activité pour prouver ce qui était planifié et quand cela a changé
-- **Conçu pour le terrain**: responsive du téléphone au bureau ; interface visant **WCAG 2.1 AA**
+- **Modifiez en confiance** : chevauchements, sous-effectif, pauses trop courtes et totaux de période apparaissent avant la publication
+- **Un flux que tout le monde comprend** : ouvert → publié → clôturé (avec réouverture) ; les seuils de conflit sont figés à la création de la période
+- **Remplissez plus vite** : grille employé×jour et liste, modèles de postes, remplissage en lot, planning imprimable avec hachage d’intégrité
+- **Libre-service pour le personnel** : mon planning, absences, acquittement, postes ouverts à prendre, demandes d’échange, flux iCal par personne
+- **Prouvez ce qui a été planifié** : instantanés avec chaîne de hachage, piste d’audit de période, Activité et Notifications
+- **Restez dans le périmètre** : rôles planificateur et employé, périmètre de lieu optionnel, entreprises/espaces de travail optionnels
+- **ArbeitszeitCheck optionnel** : reflétez les absences pour les contrôles de conflits (désactivé jusqu’à votre activation ; DutyCheck n’écrit jamais en retour)
 
-## Idéal pour
+## Limites claires
 
-Rotations médicales, couverture de sites, événements, logistique, commerce, astreintes. Partout où **personnes, lieux et horaires** doivent s'aligner sans approximation.
+- L’export CSV RH contient des minutes, pas des salaires.
+- Les entrées d’audit sont en ajout seulement.
+- Les contrôles de conflits sont orientés ArbZG et configurables, pas une certification juridique.
+- Bases de données déclarées : MySQL et PostgreSQL.
 
-## Optionnel : ArbeitszeitCheck
+## Vos retours sont les bienvenus
 
-Avec **ArbeitszeitCheck**, DutyCheck peut refléter les absences automatiquement (intégration optionnelle, désactivée par défaut).
+Nous améliorons cette application grâce à l’usage réel. Les rapports de bugs, les aspérités et les idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
 
 ## Prérequis
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
-- MySQL ou PostgreSQL
-
-## Retours bienvenus
-
-Nous améliorons cette app grâce à votre usage réel. Bugs, frottements et idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
-]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
+	]]></description>
 	<description lang="da"><![CDATA[
 # DutyCheck: vagtplaner dit team faktisk kan stole på
 
