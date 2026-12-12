@@ -11,7 +11,7 @@
 	<summary lang="ru">Публикуйте графики дежурств в вашем Nextcloud без хаоса в таблицах и проверяйте конфликты до публикации.</summary>
 	<summary lang="tr">Yayınlayın görev çizelgelerinizi Nextcloud'unuzda tablo karmaşası olmadan; çakışmaları yayınlamadan önce denetleyin.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中发布值班表，并在发布前检查冲突，避免在混乱的电子表格中排班</summary>
-	<summary lang="zh-hant">發佈值班表，告別表格混亂：衝突檢查在您的 Nextcloud 上完成</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 中發佈值班表，避免試算表混亂，並在發佈前檢查衝突</summary>
 	<description><![CDATA[
 # Plan shifts, catch conflicts and publish rosters with an audit trail
 
@@ -373,32 +373,32 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 排班。抓衝突。帶痕跡地發佈。
+# 規劃班次、抓出衝突，並以稽核軌跡發佈班表
 
-DutyCheck 在您自託管的 Nextcloud 內構建值班表。開啟一個排班週期，把人員排到各崗位，編輯時就看到硬性阻斷和軟性警告，然後發佈、封存，並在有人問「那天誰值班」時留下快照。
+在您自託管的 Nextcloud 內以 DutyCheck 建立值班表。開啟規劃期間，將人員指派到各個地點，編輯時即可查看硬性阻擋與軟性警告，然後發佈、關閉，並在有人詢問誰值班時保存快照。
 
-**免費網頁應用**（AGPL-3.0-or-later）。
+使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。
 
 ## 團隊為什麼安裝它
 
-- **放心地編輯**：重疊、人手不足、過短休息和週期合計在發佈前就浮現
-- **人人懂的流程**：開啟 → 已發佈 → 已關閉（可重開）；衝突閾值在週期建立時凍結
-- **填得更快**：員工×天網格與清單、班次範本、批次填充、帶完整性雜湊的可列印班表
-- **員工自助**：我的班表、缺勤、確認、認領空缺班次、換班請求、每人一個 iCal 訂閱
-- **證明當時排了什麼**：帶雜湊鏈的快照、週期稽核軌跡、Activity 與通知
-- **守住邊界**：排班員與員工角色、可選的崗位範圍、可選的公司/工作區
-- **可選 ArbeitszeitCheck**：鏡像缺勤用於衝突檢查（啟用前一直關閉；DutyCheck 從不回寫）
+- **放心編輯**：重疊、人力不足、休息時間過短與期間總額都會在發佈前浮現
+- **人人都懂的流程**：開啟 → 已發佈 → 已關閉（可重開）；衝突閾值在建立期間時凍結
+- **填得更快**：員工×日網格與清單、班次範本、批次填充、具完整性雜湊的可列印班表
+- **員工自助服務**：我的班表、缺勤、確認、認領空缺班次、換班要求、每位人員專屬的 iCal 訂閱源
+- **證明當時規劃的內容**：具雜湊鏈的快照、期間稽核軌跡、動態與通知
+- **保持範圍**：排班者與員工角色、可選地點範圍、可選公司／工作區
+- **可選 ArbeitszeitCheck**：鏡像缺勤以供衝突檢查（啟用前保持關閉；DutyCheck 永不回寫）
 
 ## 明確邊界
 
-- HR CSV 匯出的是分鐘數，不是工資。
+- 人事 CSV 匯出的是分鐘數，不是薪資。
 - 稽核條目僅附加。
-- 衝突檢查面向 ArbZG 且可設定，不是法律認證。
-- 聲明的資料庫：MySQL 和 PostgreSQL。
+- 衝突檢查以 ArbZG 為導向且可設定，不是法律認證。
+- 已宣告的資料庫：MySQL 與 PostgreSQL。
 
 ## 歡迎回饋
 
-我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
 
 ## 環境需求
 
