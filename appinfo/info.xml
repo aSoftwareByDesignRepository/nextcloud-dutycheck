@@ -83,7 +83,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 	<summary lang="pl">Proszę publikować grafiki dyżurów w Państwa Nextcloud bez chaosu arkuszy kalkulacyjnych i z konfliktami sprawdzanymi przed publikacją.</summary>
 	<summary lang="sv">Tydliga, konfliktfria schema med revisionsspår: inbyggt i din Nextcloud</summary>
 	<summary lang="nb">Klare, konfliktfrie vaktplaner med revisjonsspor: direkte i din Nextcloud</summary>
-	<summary lang="pt">Publique escalas sem caos de planilhas: conflitos verificados no seu Nextcloud</summary>
+	<summary lang="pt">Publiquem escalas de serviço no vosso Nextcloud sem o caos das folhas de cálculo e com conflitos verificados antes da publicação.</summary>
 	<description lang="fr"><![CDATA[
 # Planifiez les postes, repérez les conflits et publiez les plannings avec une piste d’audit.
 
@@ -342,32 +342,32 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# Planeie turnos. Veja conflitos. Publique com rasto.
+# Planeiem turnos, detetem conflitos e publiquem escalas com rasto de auditoria
 
-O DutyCheck cria escalas de serviço na Nextcloud que já alojam. Abra um período, atribua pessoas a locais, veja bloqueios duros e avisos suaves enquanto edita, depois publique, feche e guarde um snapshot quando alguém perguntar quem estava de serviço.
+Criem escalas de serviço dentro do vosso Nextcloud auto-hospedado com o DutyCheck. Abram um período de planeamento, atribuam pessoas a locais, vejam bloqueios rígidos e avisos suaves enquanto editam, e depois publiquem, fechem e guardem um snapshot quando alguém perguntar quem estava de serviço.
 
-**Aplicação web gratuita** (AGPL-3.0-or-later).
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later).
 
-## Porque as equipas instalam
+## Porque é que as equipas o instalam
 
-- **Editar com confiança**: sobreposições, subdimensionamento, pausas curtas e totais do período antes de publicar
-- **Um fluxo que todos compreendem**: Aberto → Publicado → Fechado (com reabrir); limiares de conflito congelados ao criar
-- **Preencher mais depressa**: grelha e lista, modelos de turno, preenchimento em massa, escala imprimível com hash
-- **Self-service**, a minha escala, ausências, confirmação, turnos abertos, trocas, feed iCal
-- **Provar o planeado**: snapshots com cadeia de hash, auditoria do período, Activity e Notifications
-- **Manter o âmbito**: papéis planeador vs. colaborador, âmbito de local opcional, empresas opcionais
-- **ArbeitszeitCheck opcional**: espelhar ausências para conflitos (desligado até ativar; DutyCheck nunca escreve de volta)
+- **Editem com confiança**: sobreposições, falta de efetivo, pausas curtas e totais do período surgem antes de publicar
+- **Utilizem um fluxo que todos compreendem**: aberto → publicado → fechado (com reabertura); os limiares de conflito congelam quando o período é criado
+- **Preencham mais depressa**: grelha e lista colaborador × dia, modelos de turno, preenchimento em massa, escala imprimível com hash de integridade
+- **Utilizem o self-service dos colaboradores**: a minha escala, ausências, confirmação, candidatura a turnos abertos, pedidos de troca, feed iCal por pessoa
+- **Comprovem o que foi planeado**: snapshots com cadeia de hash, rasto de auditoria do período, Activity e Notifications
+- **Mantenham o âmbito delimitado**: papéis de planeador versus colaborador, âmbito de local opcional, empresas/espaços de trabalho opcionais
+- **ArbeitszeitCheck opcional**: espelhem ausências para verificações de conflito (desligado até ativar; o DutyCheck nunca escreve de volta)
 
 ## Limites claros
 
-- Exportações HR CSV são minutos: não salários.
-- Entradas de auditoria são apenas acrescentáveis.
-- Verificações de conflito são orientadas para ArbZG e configuráveis. Não uma certificação legal.
+- As exportações HR CSV contêm minutos, não salários.
+- As entradas de auditoria apenas podem ser acrescentadas.
+- As verificações de conflito são orientadas para a ArbZG e configuráveis, não uma certificação legal.
 - Bases de dados declaradas: MySQL e PostgreSQL.
 
-## Feedback bem-vindo
+## O vosso feedback é bem-vindo
 
-Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam. Abra um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) ou escreva para info@software-by-design.de. O seu feedback molda diretamente o que construímos a seguir.
+Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
 
 ## Requisitos
 
