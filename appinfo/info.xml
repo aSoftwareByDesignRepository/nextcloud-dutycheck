@@ -78,7 +78,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 	<summary lang="fr">Publiez des plannings de service dans votre Nextcloud sans chaos de tableurs et avec des conflits vérifiés avant publication</summary>
 	<summary lang="da">Klare, konfliktfri vagtplaner med revisionsspor: direkte i din Nextcloud</summary>
 	<summary lang="es">Publique planes de turnos en su Nextcloud sin el caos de las hojas de cálculo y con los conflictos comprobados antes de publicar.</summary>
-	<summary lang="nl">Duidelijke, conflictvrije dienstroosters met audittrail: geïntegreerd in uw Nextcloud</summary>
+	<summary lang="nl">Publiceer dienstroosters in uw Nextcloud zonder spreadsheetchaos, en controleer conflicten voordat u publiceert</summary>
 	<summary lang="it">Turni chiari, senza conflitti e pronti per l'audit: integrati nella tua Nextcloud</summary>
 	<summary lang="pl">Przejrzyste harmonogramy dyżurów bez konfliktów, gotowe do audytu, w Twoim Nextcloud</summary>
 	<summary lang="sv">Tydliga, konfliktfria schema med revisionsspår: inbyggt i din Nextcloud</summary>
@@ -182,32 +182,32 @@ Mejoramos esta aplicación con el uso real. Los informes de errores, las asperez
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Diensten plannen. Conflicten ontdekken. Publiceren met een spoor.
+# Plan diensten, vang conflicten op en publiceer roosters met een audittrail
 
-DutyCheck bouwt dienstroosters in uw zelf-gehoste Nextcloud. Open een planperiode, wijs mensen aan locaties toe, zie harde blokkades en zachte waarschuwingen terwijl u bewerkt. Publiceer vervolgens, sluit af en bewaar een snapshot wanneer iemand vraagt wie er dienst had.
+Stel dienstroosters samen in uw zelfgehoste Nextcloud met DutyCheck. Open een planperiode, wijs personen toe aan locaties, zie harde blokkades en zachte waarschuwingen terwijl u bewerkt, en publiceer, sluit en bewaar vervolgens een snapshot wanneer iemand vraagt wie er dienst had.
 
-**Gratis webapp** (AGPL-3.0-or-later).
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later).
 
-## Waarom teams het installeren
+## Waarom teams de app installeren
 
-- **Bewerk met vertrouwen**: overlappen, onderbezetting, korte pauzes en periodetotalen worden zichtbaar vóór u publiceert
-- **Een flow die iedereen begrijpt**: open → gepubliceerd → gesloten (met heropenen); conflictdrempels worden bevroren zodra de periode wordt aangemaakt
-- **Sneller invullen**: rooster medewerker×dag en lijst, diensttemplates, bulk invullen, afdrukbaar dienstrooster met integriteits-hash
-- **Selfservice voor personeel**: mijn rooster, afwezigheden, bevestigen, open diensten claimen, ruilverzoeken, iCal-feed per persoon
-- **Bewijs wat er gepland was**: snapshots met hashketen, period-audittrail, Activity en Notifications
-- **Binnen de scope blijven**: planner- vs. medewerkerrollen, optionele locatie-scope, optionele bedrijven/werkomgevingen
-- **Optioneel ArbeitszeitCheck**: spiegel afwezigheden voor conflictcontroles (uitgeschakeld tot u het activeert; DutyCheck schrijft nooit terug)
+- **Bewerk met vertrouwen**: overlappende diensten, onderbezetting, korte pauzes en periodetotalen worden zichtbaar voordat u publiceert
+- **Volg een stroom die iedereen begrijpt**: open → gepubliceerd → gesloten (met heropening); conflictdrempels staan vast zodra de periode wordt aangemaakt
+- **Vul sneller in**: medewerker×dag-grid en lijst, dienstsjablonen, bulk invullen, een afdrukbaar dienstrooster met integriteitshash
+- **Laat medewerkers zichzelf bedienen**: mijn rooster, afwezigheden, bevestigen, open diensten claimen, ruilverzoeken, een iCal-feed per persoon
+- **Bewijs wat er was gepland**: snapshots met hashketen, audittrail per periode, Activity en Notifications
+- **Blijf binnen de scope**: rollen voor planners en medewerkers, optionele scope per locatie, optionele bedrijven en werkruimten
+- **Koppel ArbeitszeitCheck optioneel**: spiegel afwezigheden voor conflictcontroles (uitgeschakeld tot u dit inschakelt; DutyCheck schrijft nooit terug)
 
 ## Duidelijke grenzen
 
-- HR-CSV-exports bevatten minuten. Geen salarissen.
-- Auditvermeldingen zijn append-only.
-- Conflictcontroles zijn ArbZG-georiënteerd en configureerbaar. Geen juridische certificering.
+- HR-CSV-exports bevatten minuten, geen salarissen.
+- Auditvermeldingen kunnen alleen worden toegevoegd.
+- Conflictcontroles zijn ArbZG-georiënteerd en configureerbaar, geen juridische certificering.
 - Gedeclareerde databases: MySQL en PostgreSQL.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugmeldingen, struikelblokken en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) of mail naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
 
 ## Vereisten
 
