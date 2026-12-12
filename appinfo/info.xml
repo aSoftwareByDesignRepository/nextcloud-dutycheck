@@ -8,6 +8,10 @@
 	<name>DutyCheck</name>
 	<summary>Publish duty rosters without spreadsheet chaos: conflicts checked on your Nextcloud</summary>
 	<summary lang="de">Dienstpläne veröffentlichen ohne Tabellenchaos: Konflikte geprüft in Ihrer Nextcloud</summary>
+	<summary lang="ru">Публикуйте дежурные графики без хаоса таблиц: проверка конфликтов на вашем Nextcloud</summary>
+	<summary lang="tr">Tablo kaosu olmadan görev çizelgeleri yayınlayın: Nextcloud'unuzda çakışma kontrolü</summary>
+	<summary lang="zh-hans">发布值班表，告别表格混乱：冲突检查在您的 Nextcloud 上完成</summary>
+	<summary lang="zh-hant">發佈值班表，告別表格混亂：衝突檢查在您的 Nextcloud 上完成</summary>
 	<description><![CDATA[
 # Plan shifts. Catch conflicts. Publish with a trail.
 
@@ -371,6 +375,134 @@ Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam
 ## Requisitos
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# 排班。抓衝突。帶痕跡地發佈。
+
+DutyCheck 在您自託管的 Nextcloud 內構建值班表。開啟一個排班週期，把人員排到各崗位，編輯時就看到硬性阻斷和軟性警告，然後發佈、封存，並在有人問「那天誰值班」時留下快照。
+
+**免費網頁應用**（AGPL-3.0-or-later）。
+
+## 團隊為什麼安裝它
+
+- **放心地編輯**：重疊、人手不足、過短休息和週期合計在發佈前就浮現
+- **人人懂的流程**：開啟 → 已發佈 → 已關閉（可重開）；衝突閾值在週期建立時凍結
+- **填得更快**：員工×天網格與清單、班次範本、批次填充、帶完整性雜湊的可列印班表
+- **員工自助**：我的班表、缺勤、確認、認領空缺班次、換班請求、每人一個 iCal 訂閱
+- **證明當時排了什麼**：帶雜湊鏈的快照、週期稽核軌跡、Activity 與通知
+- **守住邊界**：排班員與員工角色、可選的崗位範圍、可選的公司/工作區
+- **可選 ArbeitszeitCheck**：鏡像缺勤用於衝突檢查（啟用前一直關閉；DutyCheck 從不回寫）
+
+## 明確邊界
+
+- HR CSV 匯出的是分鐘數，不是工資。
+- 稽核條目僅附加。
+- 衝突檢查面向 ArbZG 且可設定，不是法律認證。
+- 聲明的資料庫：MySQL 和 PostgreSQL。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 排班。抓冲突。带痕迹地发布。
+
+DutyCheck 在您自托管的 Nextcloud 内构建值班表。打开一个排班周期，把人员排到各岗位，编辑时就看到硬性阻断和软性警告，然后发布、封存，并在有人问"那天谁值班"时留下快照。
+
+**免费网页应用**（AGPL-3.0-or-later）。
+
+## 团队为什么安装它
+
+- **放心地编辑**：重叠、人手不足、过短休息和周期合计在发布前就浮现
+- **人人懂的流程**：打开 → 已发布 → 已关闭（可重开）；冲突阈值在周期创建时冻结
+- **填得更快**：员工×天网格与列表、班次模板、批量填充、带完整性哈希的可打印班表
+- **员工自助**：我的班表、缺勤、确认、认领空缺班次、换班请求、每人一个 iCal 订阅
+- **证明当时排了什么**：带哈希链的快照、周期审计轨迹、Activity 与通知
+- **守住边界**：排班员与员工角色、可选的岗位范围、可选的公司/工作区
+- **可选 ArbeitszeitCheck**：镜像缺勤用于冲突检查（启用前一直关闭；DutyCheck 从不回写）
+
+## 明确边界
+
+- HR CSV 导出的是分钟数，不是工资。
+- 审计条目仅追加。
+- 冲突检查面向 ArbZG 且可配置，不是法律认证。
+- 声明的数据库：MySQL 和 PostgreSQL。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# Vardiyaları planlayın. Çakışmaları yakalayın. İz bırakarak yayınlayın.
+
+DutyCheck, kendi Nextcloud'unuzun içinde görev çizelgeleri kurar. Bir planlama dönemi açın, insanları yerlere atayın, düzenlerken sert engelleri ve yumuşak uyarıları görün, sonra yayınlayın, kapatın ve birisi kimin nöbette olduğunu sorduğunda bir anlık görüntü saklayın.
+
+**Ücretsiz web uygulaması** (AGPL-3.0-or-later).
+
+## Ekipler neden kuruyor
+
+- **Güvenle düzenleyin**: çakışmalar, eksik kadro, kısa molalar ve dönem toplamları yayınlamadan önce görünür
+- **Herkesin anladığı bir akış**: açık → yayınlandı → kapandı (yeniden açmayla); çakışma eşikleri dönem oluşturulduğunda donar
+- **Daha hızlı doldurun**: çalışan×gün ızgarası ve liste, vardiya şablonları, toplu doldurma, bütünlük hash'li yazdırılabilir çizelge
+- **Personel self-servisi**: çizelgem, devamsızlıklar, onaylama, açık vardiya üstlenme, takas istekleri, kişi başına iCal akışı
+- **Planlananı kanıtlayın**: hash zincirli anlık görüntüler, dönem denetim izi, Activity ve Notifications
+- **Kapsamda kalın**: planlayıcı ve çalışan rolleri, isteğe bağlı konum kapsamı, isteğe bağlı şirketler/çalışma alanları
+- **İsteğe bağlı ArbeitszeitCheck**: çakışma kontrolleri için devamsızlık yansıtma (açana kadar kapalı; DutyCheck asla geriye yazmaz)
+
+## Net sınırlar
+
+- HR CSV dışa aktarımı dakika verir, maaş vermez.
+- Denetim kayıtları eklemelidir (append-only).
+- Çakışma kontrolleri ArbZG odaklı ve yapılandırılabilirdir, hukuki bir sertifikasyon değildir.
+- Bildirilen veritabanları: MySQL ve PostgreSQL.
+
+## Geri bildirim bekliyoruz
+
+Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+
+## Gereksinimler
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# Планируйте смены. Ловите конфликты. Публикуйте со следами.
+
+DutyCheck строит дежурные графики внутри вашего self-hosted Nextcloud. Откройте плановый период, расставьте людей по местам, видьте жёсткие блоки и мягкие предупреждения прямо при редактировании, затем публикуйте, закрывайте и храните снимок на случай вопроса «кто был на дежурстве».
+
+**Бесплатное веб-приложение** (AGPL-3.0-or-later).
+
+## Почему команды её ставят
+
+- **Редактируйте уверенно**: пересечения, недоукомплект, короткие перерывы и итоги периода всплывают до публикации
+- **Поток, понятный всем**: открыт → опубликован → закрыт (с переоткрытием); пороги конфликтов замораживаются при создании периода
+- **Заполняйте быстрее**: сетка сотрудник×день и список, шаблоны смен, массовое заполнение, печатный график с хэшем целостности
+- **Самообслуживание персонала**: мой график, отсутствия, подтверждение, захват открытых смен, запросы на обмен, личный iCal-фид
+- **Докажите, что было запланировано**: снимки с хэш-цепочкой, аудиторский след периода, Activity и Notifications
+- **Держите границы**: роли планировщика и сотрудника, опциональная привязка к местам, опциональные компании/пространства
+- **Опциональный ArbeitszeitCheck**: зеркалирование отсутствий для проверки конфликтов (выключено, пока не включите; DutyCheck ничего не пишет обратно)
+
+## Чёткие границы
+
+- HR-экспорт CSV выводит минуты, не зарплаты.
+- Записи аудита: append-only.
+- Проверки конфликтов ориентированы на ArbZG и настраиваемы, это не юридическая сертификация.
+- Заявленные базы данных: MySQL и PostgreSQL.
+
+## Обратная связь приветствуется
+
+Мы улучшаем это приложение по реальному использованию. Отчёты об ошибках, шероховатости и идеи помогают. Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы строим дальше.
+
+## Требования
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
 	]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/01.png</screenshot>
