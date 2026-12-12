@@ -6,18 +6,18 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>dutycheck</id>
 	<name>DutyCheck</name>
-	<summary>Publish duty rosters without spreadsheet chaos: conflicts checked on your Nextcloud</summary>
-	<summary lang="de">Dienstpläne veröffentlichen ohne Tabellenchaos: Konflikte geprüft in Ihrer Nextcloud</summary>
+	<summary>Publish duty rosters in your Nextcloud without spreadsheet chaos and with conflicts checked before you publish</summary>
+	<summary lang="de">Veröffentlichen Sie Dienstpläne ohne Tabellenchaos – Konflikte werden in Ihrer Nextcloud geprüft</summary>
 	<summary lang="ru">Публикуйте дежурные графики без хаоса таблиц: проверка конфликтов на вашем Nextcloud</summary>
 	<summary lang="tr">Tablo kaosu olmadan görev çizelgeleri yayınlayın: Nextcloud'unuzda çakışma kontrolü</summary>
 	<summary lang="zh-hans">发布值班表，告别表格混乱：冲突检查在您的 Nextcloud 上完成</summary>
 	<summary lang="zh-hant">發佈值班表，告別表格混亂：衝突檢查在您的 Nextcloud 上完成</summary>
 	<description><![CDATA[
-# Plan shifts. Catch conflicts. Publish with a trail.
+# Plan shifts, catch conflicts and publish rosters with an audit trail
 
-DutyCheck builds duty rosters inside your self-hosted Nextcloud. Open a planning period, assign people to locations, see hard blocks and soft warnings while you edit, then publish, close and keep a snapshot when someone asks who was on duty.
+Build duty rosters inside your self-hosted Nextcloud with DutyCheck. Open a planning period, assign people to locations, see hard blocks and soft warnings while you edit, then publish, close and keep a snapshot when someone asks who was on duty.
 
-**Free web app** (AGPL-3.0-or-later).
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later).
 
 ## Why teams install it
 
@@ -42,12 +42,11 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL
-	]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# Schichten planen. Konflikte sehen. Mit Nachweis veröffentlichen.
+# Planen Sie Schichten, prüfen Sie Konflikte und veröffentlichen Sie mit Nachweis.
 
-DutyCheck baut Dienstpläne in Ihrer selbst gehosteten Nextcloud. Periode öffnen, Personen Standorten zuweisen, harte Sperren und weiche Warnungen schon beim Bearbeiten sehen, dann veröffentlichen, abschließen und einen Snapshot behalten, wenn jemand fragt, wer im Dienst war.
+DutyCheck erstellt Dienstpläne in Ihrer selbst betriebenen Nextcloud. Öffnen Sie eine Planungsperiode, weisen Sie Personen Standorten zu und sehen Sie harte Sperren und weiche Warnungen bereits beim Bearbeiten. Veröffentlichen und schließen Sie die Periode anschließend und bewahren Sie eine Momentaufnahme auf, wenn jemand fragt, wer im Dienst war.
 
 **Kostenlose Web-App** (AGPL-3.0-or-later).
 
