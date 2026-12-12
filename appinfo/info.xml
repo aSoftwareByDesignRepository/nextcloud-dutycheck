@@ -79,7 +79,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 	<summary lang="da">Klare, konfliktfri vagtplaner med revisionsspor: direkte i din Nextcloud</summary>
 	<summary lang="es">Publique planes de turnos en su Nextcloud sin el caos de las hojas de cálculo y con los conflictos comprobados antes de publicar.</summary>
 	<summary lang="nl">Publiceer dienstroosters in uw Nextcloud zonder spreadsheetchaos, en controleer conflicten voordat u publiceert</summary>
-	<summary lang="it">Turni chiari, senza conflitti e pronti per l'audit: integrati nella tua Nextcloud</summary>
+	<summary lang="it">Pubblichi i turni di servizio nella Sua Nextcloud senza caos da foglio di calcolo e con conflitti verificati prima della pubblicazione.</summary>
 	<summary lang="pl">Przejrzyste harmonogramy dyżurów bez konfliktów, gotowe do audytu, w Twoim Nextcloud</summary>
 	<summary lang="sv">Tydliga, konfliktfria schema med revisionsspår: inbyggt i din Nextcloud</summary>
 	<summary lang="nb">Klare, konfliktfrie vaktplaner med revisjonsspor: direkte i din Nextcloud</summary>
@@ -214,32 +214,32 @@ Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van foute
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL of PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# Pianifica i turni. Scopri i conflitti. Pubblica con una traccia.
+# Pianifichi i turni, individui i conflitti e pubblichi i piani con una traccia di audit
 
-DutyCheck costruisce i turni nella vostra Nextcloud auto-ospitata. Aprite un periodo di pianificazione, assegnate le persone alle sedi, vedete blocchi rigidi e avvisi soft mentre modificate. Poi pubblicate, chiudete e conservate uno snapshot quando qualcuno chiede chi era di turno.
+Crei piani dei turni all’interno della Sua Nextcloud auto-ospitata con DutyCheck. Apra un periodo di pianificazione, assegni le persone alle sedi, veda blocchi rigidi e avvisi soft mentre modifica, quindi pubblichi, chiuda e conservi uno snapshot per quando qualcuno chiede chi era di turno.
 
-**Web app gratuita** (AGPL-3.0-or-later). App associate: https://nextcloud.software-by-design.de/
+Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later).
 
 ## Perché i team lo installano
 
-- **Modificate con sicurezza**: sovrapposizioni, sottorganico, pause brevi e totali del periodo emergono prima di pubblicare
-- **Un flusso che tutti capiscono**: aperto → pubblicato → chiuso (con riapertura); le soglie di conflitto si bloccano quando il periodo viene creato
-- **Compilate più velocemente**: griglia dipendente×giorno e lista, template dei turni, compilazione in blocco, roster stampabile con hash di integrità
-- **Self-service per il personale**: il mio roster, assenze, conferma, richiesta dei turni aperti, richieste di scambio, feed iCal per persona
-- **Dimostrate cosa è stato pianificato**: snapshot con catena hash, audit trail del periodo, Activity e Notifications
-- **Rimanere nel perimetro**: ruoli di pianificatore vs dipendente, scope di località opzionale, aziende/ambienti opzionali
-- **ArbeitszeitCheck opzionale**: rispecchia le assenze per i controlli dei conflitti (disattivato finché non lo abilitate; DutyCheck non scrive mai indietro)
+- **Modifichi con sicurezza**: sovrapposizioni, personale insufficiente, pause brevi e totali del periodo emergono prima della pubblicazione
+- **Un flusso che tutti comprendono**: aperto → pubblicato → chiuso (con riapertura); le soglie di conflitto si congelano quando il periodo viene creato
+- **Compili più rapidamente**: griglia dipendente×giorno ed elenco, modelli di turno, compilazione in blocco, piano stampabile con hash di integrità
+- **Self-service per il personale**: il mio piano, assenze, conferma, richiesta di turni aperti, richieste di scambio, feed iCal per persona
+- **Provi che cosa è stato pianificato**: snapshot con catena hash, traccia di audit del periodo, Activity e Notifications
+- **Resti nel perimetro**: ruoli pianificatore e dipendente, ambito sedi opzionale, aziende/spazi di lavoro opzionali
+- **ArbeitszeitCheck opzionale**: rispecchi le assenze per i controlli dei conflitti (disattivato finché non lo abilita; DutyCheck non scrive mai indietro)
 
 ## Limiti chiari
 
-- Le esportazioni HR in CSV esportano minuti: non gli stipendi.
-- Le voci di audit sono append-only.
-- I controlli dei conflitti sono orientati ad ArbZG e configurabili. Non una certificazione legale.
+- Gli export HR in CSV esportano minuti, non stipendi.
+- Le voci di audit sono in sola aggiunta.
+- I controlli dei conflitti sono orientati ad ArbZG e configurabili, non una certificazione legale.
 - Database dichiarati: MySQL e PostgreSQL.
 
 ## Feedback benvenuto
 
-Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Aprite una GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) o scrivete a info@software-by-design.de. Il vostro feedback guida direttamente ciò che costruiamo dopo.
+Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e idee aiutano. Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) o scriva a info@software-by-design.de. Il Suo feedback orienta direttamente ciò che costruiremo in seguito.
 
 ## Requisiti
 
