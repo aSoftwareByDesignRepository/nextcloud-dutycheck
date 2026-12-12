@@ -9,7 +9,7 @@
 	<summary>Publish duty rosters in your Nextcloud without spreadsheet chaos and with conflicts checked before you publish</summary>
 	<summary lang="de">Veröffentlichen Sie Dienstpläne ohne Tabellenchaos – Konflikte werden in Ihrer Nextcloud geprüft</summary>
 	<summary lang="ru">Публикуйте дежурные графики без хаоса таблиц: проверка конфликтов на вашем Nextcloud</summary>
-	<summary lang="tr">Tablo kaosu olmadan görev çizelgeleri yayınlayın: Nextcloud'unuzda çakışma kontrolü</summary>
+	<summary lang="tr">Yayınlayın görev çizelgelerinizi Nextcloud'unuzda tablo karmaşası olmadan; çakışmaları yayınlamadan önce denetleyin.</summary>
 	<summary lang="zh-hans">发布值班表，告别表格混乱：冲突检查在您的 Nextcloud 上完成</summary>
 	<summary lang="zh-hant">發佈值班表，告別表格混亂：衝突檢查在您的 Nextcloud 上完成</summary>
 	<description><![CDATA[
@@ -437,37 +437,37 @@ DutyCheck 在您自托管的 Nextcloud 内构建值班表。打开一个排班�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Vardiyaları planlayın. Çakışmaları yakalayın. İz bırakarak yayınlayın.
+# Planlayın vardiyalarınızı, yakalayın çakışmaları ve yayınlayın denetim iziyle çizelgelerinizi
 
-DutyCheck, kendi Nextcloud'unuzun içinde görev çizelgeleri kurar. Bir planlama dönemi açın, insanları yerlere atayın, düzenlerken sert engelleri ve yumuşak uyarıları görün, sonra yayınlayın, kapatın ve birisi kimin nöbette olduğunu sorduğunda bir anlık görüntü saklayın.
+DutyCheck ile kendi barındırdığınız Nextcloud'unuzda görev çizelgeleri oluşturun. Bir planlama dönemi açın, kişileri konumlara atayın, düzenlerken kesin blokları ve yumuşak uyarıları görün, sonra yayınlayın, kapatın ve birisi kimin nöbette olduğunu sorduğunda elinizde bir anlık görüntü tutun.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later).
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later).
 
 ## Ekipler neden kuruyor
 
-- **Güvenle düzenleyin**: çakışmalar, eksik kadro, kısa molalar ve dönem toplamları yayınlamadan önce görünür
-- **Herkesin anladığı bir akış**: açık → yayınlandı → kapandı (yeniden açmayla); çakışma eşikleri dönem oluşturulduğunda donar
-- **Daha hızlı doldurun**: çalışan×gün ızgarası ve liste, vardiya şablonları, toplu doldurma, bütünlük hash'li yazdırılabilir çizelge
-- **Personel self-servisi**: çizelgem, devamsızlıklar, onaylama, açık vardiya üstlenme, takas istekleri, kişi başına iCal akışı
+- **Güvenle düzenleyin**: çakışmalar, eksik kadro, kısa molalar ve dönem toplamları yayınlamadan önce ortaya çıkar
+- **Herkesin anladığı akışı kullanın**: açık → yayınlanmış → kapalı (yeniden açmayla birlikte); çakışma eşikleri, dönem oluşturulduğunda dondurulur
+- **Daha hızlı doldurun**: çalışan×gün ızgarası ve listesi, vardiya şablonları, toplu doldurma, bütünlük hash'iyle yazdırılabilir çizelge
+- **Personel kendi kendine hizmetini kullanın**: çizelgem, devamsızlıklar, onaylama, açık vardiyayı üstlenme, takas istekleri, kişi başına iCal akışı
 - **Planlananı kanıtlayın**: hash zincirli anlık görüntüler, dönem denetim izi, Activity ve Notifications
-- **Kapsamda kalın**: planlayıcı ve çalışan rolleri, isteğe bağlı konum kapsamı, isteğe bağlı şirketler/çalışma alanları
-- **İsteğe bağlı ArbeitszeitCheck**: çakışma kontrolleri için devamsızlık yansıtma (açana kadar kapalı; DutyCheck asla geriye yazmaz)
+- **Kapsam içinde kalın**: planlayıcı ile çalışan rolleri, isteğe bağlı konum kapsamı, isteğe bağlı şirketler/çalışma alanları
+- **İsteğe bağlı ArbeitszeitCheck kullanın**: çakışma kontrolleri için devamsızlıkları yansıtın (açana kadar kapalı; DutyCheck asla geriye yazmaz)
 
 ## Net sınırlar
 
-- HR CSV dışa aktarımı dakika verir, maaş vermez.
-- Denetim kayıtları eklemelidir (append-only).
+- İK CSV dışa aktarımı dakikaları verir, maaşları vermez.
+- Denetim kayıtları yalnızca eklenir.
 - Çakışma kontrolleri ArbZG odaklı ve yapılandırılabilirdir, hukuki bir sertifikasyon değildir.
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
 
 ## Gereksinimler
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="ru"><![CDATA[
 # Планируйте смены. Ловите конфликты. Публикуйте со следами.
 
