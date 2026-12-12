@@ -76,7 +76,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL oder PostgreSQL
 	]]></description>
 	<summary lang="fr">Publiez des plannings de service dans votre Nextcloud sans chaos de tableurs et avec des conflits vérifiés avant publication</summary>
-	<summary lang="da">Klare, konfliktfri vagtplaner med revisionsspor: direkte i din Nextcloud</summary>
+	<summary lang="da">Udgiv vagtplaner i Jeres Nextcloud uden regnearkskaos og med konflikter kontrolleret, før I udgiver.</summary>
 	<summary lang="es">Publique planes de turnos en su Nextcloud sin el caos de las hojas de cálculo y con los conflictos comprobados antes de publicar.</summary>
 	<summary lang="nl">Publiceer dienstroosters in uw Nextcloud zonder spreadsheetchaos, en controleer conflicten voordat u publiceert</summary>
 	<summary lang="it">Pubblichi i turni di servizio nella Sua Nextcloud senza caos da foglio di calcolo e con conflitti verificati prima della pubblicazione.</summary>
@@ -117,37 +117,36 @@ Nous améliorons cette application grâce à l’usage réel. Les rapports de bu
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# DutyCheck: vagtplaner dit team faktisk kan stole på
+# Planlæg vagter, fang konflikter, og udgiv vagtplaner med revisionsspor
 
-Træt af regneark, der er forældede, så snart du offentliggør? DutyCheck bringer **vagtplanlægning ind i Nextcloud**: ét sted til vagtplaner, fravær og dokumentation, når nogen spørger *« hvem var på vagt den nat? »*
+Byg vagtplaner inde i Jeres selvhostede Nextcloud med DutyCheck. Åbn en planlægningsperiode, tildel personer til lokationer, se hårde blokeringer og bløde advarsler under redigeringen, og udgiv, luk og bevar et snapshot, når nogen spørger, hvem der var på vagt.
 
-Installer appen, tilføj medarbejdere og lokationer, åbn en planlægningsperiode, og begynd at tildele vagter. Grænsefladen er **enkel fra dag ét** og **streng, hvor det betyder noget** (konflikter og livscyklusregler håndhæves på serveren, ikke i hukommelsen).
+Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later).
 
-## Derfor prøver teams DutyCheck
+## Derfor installerer teams appen
 
-- **Se problemer før offentliggørelse**: overlappende vagter og politik-konflikter vises under redigering, ikke bagefter
-- **En arbejdsgang alle forstår**: åben → offentliggjort → lukket, med tydelige tilstande
-- **Selvbetjening for medarbejdere**: linkede konti kan se vagtplan, anmode om fravær og abonnere på kalenderfeed
-- **Klar til revision**: øjebliksbilleder og aktivitetslog, når du skal dokumentere plan og ændringer
-- **Bygget til virkelige enheder**: responsiv fra telefon til desktop; mål **WCAG 2.1 AA**
+- **Redigér med tillid**: overlap, underbemanding, korte pauser og periodesummer vises, før I udgiver
+- **Et flow, som alle forstår**: åben → udgivet → lukket (med genåbning); konfliktgrænser fryses, når perioden oprettes
+- **Besæt vagter hurtigere**: gitter med medarbejder × dag og liste, vagtskabeloner, samlet besættelse, trykbar vagtplan med integritetshash
+- **Selvbetjening for medarbejdere**: egen vagtplan, fravær, bekræftelse, ansøgning om åbne vagter, bytteanmodninger, personligt iCal-feed
+- **Dokumentér, hvad der var planlagt**: snapshots med hashkæde, revisionslog for perioden, Aktivitet og Notifikationer
+- **Hold afgrænsningen**: roller som planlægger mod medarbejder, valgfrit lokationsområde, valgfrie virksomheder/arbejdsområder
+- **Valgfrit ArbeitszeitCheck**: spejl fravær til konfliktkontroller (slået fra, indtil I aktiverer det; DutyCheck skriver aldrig tilbage)
 
-## Passer særligt godt til
+## Klare grænser
 
-Sundhedsvagter, driftsdækning, events, logistik, detailhandel, vagthold: overalt hvor **mennesker, steder og tid** skal passe uden gætteri.
-
-## Valgfrit: ArbeitszeitCheck
-
-Med **ArbeitszeitCheck** kan DutyCheck spejle fravær automatisk (integration er valgfri og slået fra, indtil du aktiverer den).
+- HR-CSV-eksporten indeholder minutter, ikke lønninger.
+- Revisionposter kan kun tilføres.
+- Konfliktkontroller er orienteret mod ArbZG og kan konfigureres, men er ikke en juridisk certificering.
+- Deklarerede databaser: MySQL og PostgreSQL.
 
 ## Feedback er velkommen
 
-Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) eller skriv til info@software-by-design.de. Jeres feedback former direkte det, vi bygger næste gang.
+Vi forbedrer appen med brug i praksis. Fejlrapporter, ujævnheder og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues), eller skriv til info@software-by-design.de. Jeres feedback former direkte, hvad vi bygger næste gang.
 
 ## Krav
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
-- MySQL eller PostgreSQL
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
 # Planifique turnos, detecte conflictos y publique planes con registro de auditoría
