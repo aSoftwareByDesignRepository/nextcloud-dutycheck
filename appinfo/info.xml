@@ -10,7 +10,7 @@
 	<summary lang="de">Veröffentlichen Sie Dienstpläne ohne Tabellenchaos – Konflikte werden in Ihrer Nextcloud geprüft</summary>
 	<summary lang="ru">Публикуйте графики дежурств в вашем Nextcloud без хаоса в таблицах и проверяйте конфликты до публикации.</summary>
 	<summary lang="tr">Yayınlayın görev çizelgelerinizi Nextcloud'unuzda tablo karmaşası olmadan; çakışmaları yayınlamadan önce denetleyin.</summary>
-	<summary lang="zh-hans">发布值班表，告别表格混乱：冲突检查在您的 Nextcloud 上完成</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 中发布值班表，并在发布前检查冲突，避免在混乱的电子表格中排班</summary>
 	<summary lang="zh-hant">發佈值班表，告別表格混亂：衝突檢查在您的 Nextcloud 上完成</summary>
 	<description><![CDATA[
 # Plan shifts, catch conflicts and publish rosters with an audit trail
@@ -405,32 +405,32 @@ DutyCheck 在您自託管的 Nextcloud 內構建值班表。開啟一個排班�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# 排班。抓冲突。带痕迹地发布。
+# 规划班次、及时发现冲突，并通过审计轨迹发布值班表
 
-DutyCheck 在您自托管的 Nextcloud 内构建值班表。打开一个排班周期，把人员排到各岗位，编辑时就看到硬性阻断和软性警告，然后发布、封存，并在有人问"那天谁值班"时留下快照。
+使用 DutyCheck，在您自托管的 Nextcloud 中创建值班表。打开一个规划周期，将人员分配到各个地点，在编辑时查看硬性阻断和软性警告，然后发布并关闭该周期，并在有人询问谁值班时保留快照以供查证。
 
-**免费网页应用**（AGPL-3.0-or-later）。
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。
 
 ## 团队为什么安装它
 
-- **放心地编辑**：重叠、人手不足、过短休息和周期合计在发布前就浮现
-- **人人懂的流程**：打开 → 已发布 → 已关闭（可重开）；冲突阈值在周期创建时冻结
-- **填得更快**：员工×天网格与列表、班次模板、批量填充、带完整性哈希的可打印班表
-- **员工自助**：我的班表、缺勤、确认、认领空缺班次、换班请求、每人一个 iCal 订阅
-- **证明当时排了什么**：带哈希链的快照、周期审计轨迹、Activity 与通知
-- **守住边界**：排班员与员工角色、可选的岗位范围、可选的公司/工作区
-- **可选 ArbeitszeitCheck**：镜像缺勤用于冲突检查（启用前一直关闭；DutyCheck 从不回写）
+- **放心地编辑值班表**：在发布前发现重叠、人员不足、休息时间过短和周期总计问题
+- **使用人人都能理解的流程**：按打开 → 发布 → 关闭（可重开）的顺序推进；冲突阈值在创建周期时冻结
+- **更快地填写班次**：使用员工×日期网格和列表、班次模板、批量填写功能，并打印带完整性哈希的值班表
+- **使用员工自助服务**：查看我的班表和缺勤，确认班次，认领开放班次，提交换班请求，并通过每人专属的 iCal 订阅源同步日历
+- **证明当时规划的内容**：保存带哈希链的快照、周期审计轨迹，并通过 Activity 和通知追踪变更
+- **保持范围明确**：区分排班员和员工角色，并可使用可选的地点范围以及可选的公司/工作区
+- **可选地关联 ArbeitszeitCheck**：将缺勤镜像过来用于冲突检查（启用前保持关闭；DutyCheck 从不回写数据）
 
 ## 明确边界
 
 - HR CSV 导出的是分钟数，不是工资。
-- 审计条目仅追加。
-- 冲突检查面向 ArbZG 且可配置，不是法律认证。
-- 声明的数据库：MySQL 和 PostgreSQL。
+- 审计条目仅追加，不可更改。
+- 冲突检查以 ArbZG 为导向且可配置，不是法律认证。
+- 声明支持的数据库：MySQL 和 PostgreSQL。
 
 ## 欢迎反馈
 
-我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
 
 ## 环境要求
 
