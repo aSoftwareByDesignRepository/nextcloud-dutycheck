@@ -82,7 +82,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 	<summary lang="it">Pubblichi i turni di servizio nella Sua Nextcloud senza caos da foglio di calcolo e con conflitti verificati prima della pubblicazione.</summary>
 	<summary lang="pl">Proszę publikować grafiki dyżurów w Państwa Nextcloud bez chaosu arkuszy kalkulacyjnych i z konfliktami sprawdzanymi przed publikacją.</summary>
 	<summary lang="sv">Publicera tjänstgöringsplaner i er Nextcloud utan kalkylbladschos och med kontroller av konflikter innan ni publicerar.</summary>
-	<summary lang="nb">Klare, konfliktfrie vaktplaner med revisjonsspor: direkte i din Nextcloud</summary>
+	<summary lang="nb">Publiser vaktplaner i deres Nextcloud uten regnearkkaos og med konflikter sjekket før dere publiserer</summary>
 	<summary lang="pt">Publiquem escalas de serviço no vosso Nextcloud sem o caos das folhas de cálculo e com conflitos verificados antes da publicação.</summary>
 	<description lang="fr"><![CDATA[
 # Planifiez les postes, repérez les conflits et publiez les plannings avec une piste d’audit.
@@ -309,32 +309,32 @@ Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnhete
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# Planlegg skift. Oppdag konflikter. Publiser med et spor.
+# Planlegg skift, fang konflikter og publiser vaktplaner med et revisjonsspor
 
-DutyCheck bygger skiftplaner i deres selvhostede Nextcloud. Åpne en planleggingsperiode, tilordne personer til lokasjoner, se harde sperrer og myke advarsler mens dere redigerer, og publiser deretter, lukk og behold et snapshot når noen spør hvem som var på vakt.
+Bygg vaktplaner inne i deres selvhostede Nextcloud med DutyCheck. Åpne en planleggingsperiode, tildel personer til lokasjoner, se harde blokkeringer og myke advarsler mens dere redigerer, og publiser deretter, lukk og behold et øyeblikksbilde når noen spør hvem som var på vakt.
 
-**Gratis nettapp** (AGPL-3.0-or-later). Følgeapper: https://nextcloud.software-by-design.de/
+Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later).
 
-## Hvorfor team installerer den
+## Derfor installerer team den
 
-- **Rediger med trygghet**: overlapp, underbemanning, korte pauser og periodetotaler vises før dere publiserer
-- **Et flyt alle forstår**: åpen → publisert → lukket (med gjenåpning); konfliktterskler fryses når perioden opprettes
-- **Fyll raskere**: ansatt×dag-rutenett og liste, skiftemaler, masseutfylling, utskrivbar skiftplan med integritetshash
-- **Self-service for ansatte**: min skiftplan, fravær, bekreftelser, hent åpne skift, bytteforespørsler, iCal-feed per person
-- **Bevis hva som ble planlagt**: snapshots med hash-kjede, periodens revisjonsspor, Activity og Notifications
-- **Hold dere innenfor scope**: planlegger- vs ansattroller, valgfri lokasjonsscope, valgfri firmaer/arbeidsområder
-- **Valgfritt ArbeitszeitCheck**: speil fravær for konfliktkontroller (av til dere aktiverer det; DutyCheck skriver aldri tilbake)
+- **Rediger med tillit**: overlapp, underbemanning, korte pauser og periodesummer vises før dere publiserer
+- **En flyt alle forstår**: åpen → publisert → lukket (med gjenåpning); konfliktterskler fryses når perioden opprettes
+- **Fyll raskere**: rutenett og liste for ansatt × dag, skiftmaler, masseutfylling, utskrivbar vaktplan med integritetshash
+- **Selvbetjening for ansatte**: egen vaktplan, fravær, bekreftelse, krev åpne skift, bytteforespørsler, iCal-feed per person
+- **Dokumenter hva som ble planlagt**: øyeblikksbilder med hash-kjede, revisjonsspor for perioden, Aktivitet og Varsler
+- **Hold dere innenfor omfanget**: roller for planlegger kontra ansatt, valgfritt lokasjonsomfang, valgfrie selskaper/arbeidsområder
+- **Valgfritt ArbeitszeitCheck**: speil fravær for konfliktkontroller (av inntil dere aktiverer det; DutyCheck skriver aldri tilbake)
 
 ## Klare grenser
 
-- HR-CSV-eksportene inneholder minutter: ikke lønn.
-- Audit-oppføringer er append-only.
-- Konfliktkontroller er ArbZG-orienterte og kan konfigureres: ikke en juridisk sertifisering.
+- HR-CSV-eksporter inneholder minutter, ikke lønninger.
+- Revisjonsposter kan bare tilføyes.
+- Konfliktkontroller er orientert mot ArbZG og kan konfigureres, de er ingen juridisk sertifisering.
 - Deklarerte databaser: MySQL og PostgreSQL.
 
-## Feedback er velkommen
+## Tilbakemeldinger er velkomne
 
-Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
+Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene deres former direkte det vi bygger videre.
 
 ## Krav
 
