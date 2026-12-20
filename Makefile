@@ -11,7 +11,7 @@ SIGN_KEY := $(if $(strip $(APP_CERT_KEY_PATH)),$(APP_CERT_KEY_PATH),$(HOME)/.nex
 SIGN_CRT := $(if $(strip $(APP_CERT_CRT_PATH)),$(APP_CERT_CRT_PATH),$(HOME)/.nextcloud/certificates/$(app_name).crt)
 ready2publish_sign = ../../ready2publish/scripts/sign-nextcloud-appstore-archive.sh
 
-.PHONY: release verify-release verify-signature-manifest sign-release release-signed sign-tarball clean test test-docker mutation mutation-image
+.PHONY: release verify-release-assets verify-release verify-signature-manifest sign-release release-signed sign-tarball clean test test-docker mutation mutation-image
 
 PHPUNIT_DOCKER_IMAGE ?= php:8.3-cli
 INFECTION_DOCKER_IMAGE ?= dutycheck-infection:php8.3
@@ -21,23 +21,25 @@ release:
 	@mkdir -p $(release_dir)
 	@staging=$$(mktemp -d) && \
 		mkdir -p "$$staging/$(app_name)" && \
-		rsync -a --exclude='.git' --exclude='$(build_dir)' --exclude='.github' \
-			--exclude='node_modules' --exclude='tests' --exclude='.phpunit.result.cache' \
-			--exclude='test-results' --exclude='scripts' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
-			--exclude='appinfo/signature.json' --exclude='infection.json5' --exclude='infection-security.json5' \
-			--exclude='vendor' --exclude='docs' \
-			--exclude='phpunit.xml' --exclude='playwright.config.js' --exclude='.auth' \
+		rsync -a --exclude='.git' --exclude='/$(build_dir)' --exclude='.github' \
+			--exclude='node_modules' --exclude='/tests' --exclude='/.phpunit.result.cache' \
+			--exclude='/test-results' --exclude='/scripts' --exclude='release/*.tar.gz' --exclude='release/*.asc' \
+			--exclude='appinfo/signature.json' --exclude='/infection.json5' --exclude='/infection-security.json5' \
+			--exclude='/vendor' --exclude='/docs' \
+			--exclude='/phpunit.xml' --exclude='/playwright.config.js' --exclude='/.auth' \
 			./ "$$staging/$(app_name)/" && \
 		tar --mode='u+rwX,go+rX,go-w' --owner=0 --group=0 --numeric-owner -czf $(archive_path) -C "$$staging" $(app_name) && \
 		rm -rf "$$staging"
 	@echo "Created $(archive_path)"
 	@bash ../../../scripts/add-app-tree-manifest.sh . $(archive_path)
 
+verify-release: verify-release-assets
+
 verify-release:
 	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
-	@if tar -tzf $(archive_path) | grep -Eq '/(\.git/|node_modules/|vendor/|docs/|build/|tests/|test-results/|scripts/)'; then \
+	@if tar -tzf $(archive_path) | grep -Eq '^$(app_name)/(\.git/|node_modules/|vendor/|docs/|build/|tests/|test-results/|scripts/)'; then \
 		echo "Error: release archive contains forbidden development paths"; \
-		tar -tzf $(archive_path) | grep -E '/(\.git/|node_modules/|vendor/|docs/|build/|tests/|test-results/|scripts/)' || true; \
+		tar -tzf $(archive_path) | grep -E '^$(app_name)/(\.git/|node_modules/|vendor/|docs/|build/|tests/|test-results/|scripts/)' || true; \
 		exit 1; \
 	fi
 	@echo "Release archive layout looks clean."
@@ -53,9 +55,9 @@ verify-signature-manifest:
 			echo "Error: signature.json missing from signed archive"; \
 			exit 1; \
 		fi && \
-		if grep -Eq '"([^"]*/)?(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig"; then \
+		if grep -Eq '"(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig"; then \
 			echo "Error: signature.json references forbidden development paths"; \
-			grep -E '"([^"]*/)?(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig" || true; \
+			grep -E '"(\.git|node_modules|build|tests|test-results|scripts)\\/' "$$sig" || true; \
 			exit 1; \
 		fi
 	@echo "Signature manifest sanity check passed."
@@ -112,3 +114,22 @@ sign-release: verify-release
 
 release-signed: release sign-release verify-signature-manifest
 	@echo "Release build + Nextcloud signature complete."
+
+verify-release-assets:
+	@test -f $(archive_path) || (echo "Error: Run 'make release' first"; exit 1)
+	@listing=$$(mktemp) && \
+		trap 'rm -f "$$listing"' EXIT && \
+		tar -tzf $(archive_path) | sed 's#^$(app_name)/##' | sort > "$$listing" && \
+		missing=$$(for d in */; do \
+			d=$${d%/}; \
+			case "$$d" in \
+				$(build_dir)|.auth|.git|.github|.phpunit.result.cache|docs|infection-security.json5|infection.json5|node_modules|phpunit.xml|playwright.config.js|scripts|test-results|tests|vendor|node_modules*) continue ;; \
+			esac; \
+			find "$$d" -type f -not -path '*/node_modules/*' -not -path '*/.git/*'; \
+		done | sort | while IFS= read -r f; do grep -qxF "$$f" "$$listing" || echo "$$f"; done) && \
+		if [ -n "$$missing" ]; then \
+			echo "Error: release archive is missing runtime files:"; \
+			echo "$$missing"; \
+			exit 1; \
+		fi && \
+		echo "Every runtime file is present in the archive."
