@@ -1872,7 +1872,7 @@ final class TransferService
 			->where($qb->expr()->eq('appid', $qb->createNamedParameter($this->appId)))
 			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter($key)));
 		$result = $qb->executeQuery();
-		$row = $result->fetchAssociative();
+		$row = $result->fetch();
 		$result->closeCursor();
 		if (!is_array($row) || !array_key_exists('configvalue', $row)) {
 			return null;

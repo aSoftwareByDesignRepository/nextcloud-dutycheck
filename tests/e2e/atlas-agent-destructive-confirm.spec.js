@@ -47,9 +47,14 @@ async function craftShot(page, slug) {
 	return dest
 }
 
+const DB_CONTAINER = process.env.NC_DB_CONTAINER || 'nextcloud-mariadb'
+const DB_USER = process.env.NC_DB_USER || 'nextcloud'
+const DB_PASS = process.env.NC_DB_PASS || 'nextcloud_password'
+const DB_NAME = process.env.NC_DB_NAME || 'nextcloud'
+
 function db(sql) {
 	return execSync(
-		`docker exec nextcloud-mariadb mariadb -u nextcloud -pnextcloud_password nextcloud -N -e "${sql}"`,
+		`docker exec ${DB_CONTAINER} mariadb -u ${DB_USER} -p${DB_PASS} ${DB_NAME} -N -e "${sql}"`,
 		{ encoding: 'utf8' },
 	).trim()
 }

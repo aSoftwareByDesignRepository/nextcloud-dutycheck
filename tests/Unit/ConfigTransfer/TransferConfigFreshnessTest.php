@@ -116,7 +116,7 @@ final class TransferConfigFreshnessTest extends TestCase
 			}
 		);
 		$qb->method('executeQuery')->willReturn($result);
-		$result->method('fetchAssociative')->willReturnCallback(
+		$result->method('fetch')->willReturnCallback(
 			static function () use (&$params, $rows, &$queries): array|false {
 				$key = $params[1] ?? '';
 				$params = [];

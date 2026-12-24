@@ -12,6 +12,16 @@
 	<summary lang="tr">Nextcloud'unuzda elektronik tablo karmaşası olmadan nöbet çizelgeleri yayınlayın. Çakışmaları yayınlamadan önce denetleyin</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中发布值班表，发布前先检查冲突，不用再靠混乱的电子表格排班</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 發布排班表，避免試算表混亂，並在發布前檢查衝突。</summary>
+	<summary lang="fr">Publiez des plannings de service dans Nextcloud, sans chaos de tableurs, avec conflits vérifiés avant publication.</summary>
+	<summary lang="da">Udgiv vagtplaner i din Nextcloud uden regneark kaos og med konflikter kontrolleret, før du udgiver</summary>
+	<summary lang="es">Publique cuadrantes de turnos en Nextcloud sin hojas de cálculo, con conflictos comprobados antes de publicar.</summary>
+	<summary lang="nl">Publiceer dienstroosters in je Nextcloud en controleer conflicten vóór het publiceren.</summary>
+	<summary lang="it">Pubblicazione dei turni in Nextcloud senza caos da foglio di calcolo, con conflitti verificati prima della pubblicazione.</summary>
+	<summary lang="pl">Publikowanie grafików dyżurów w Nextcloud bez chaosu arkuszy kalkulacyjnych, z konfliktami sprawdzanymi przed publikacją.</summary>
+	<summary lang="sv">Publicera tjänstgöringsscheman i din Nextcloud, utan kalkylarkkaos och med konfliktskydd innan du publicerar.</summary>
+	<summary lang="nb">Publiser vaktplaner i din Nextcloud uten regnearkkaos, med konflikter sjekket før du publiserer.</summary>
+	<summary lang="pt">Publique escalas de serviço no seu Nextcloud, sem o caos das folhas de cálculo e com conflitos verificados antes da publicação.</summary>
+	<summary lang="pt-br">Publique escalas de plantão no seu Nextcloud, com conflitos verificados antes da publicação e sem planejamento em planilhas</summary>
 	<description><![CDATA[
 # Plan shifts, catch conflicts and publish rosters with an audit trail
 
@@ -76,15 +86,6 @@ Wir verbessern diese App aus Rückmeldungen der Praxis. Fehlerberichte, Stolpers
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL oder PostgreSQL
 ]]></description>
-	<summary lang="fr">Publiez des plannings de service dans Nextcloud, sans chaos de tableurs, avec conflits vérifiés avant publication.</summary>
-	<summary lang="da">Udgiv vagtplaner i din Nextcloud uden regneark kaos og med konflikter kontrolleret, før du udgiver</summary>
-	<summary lang="es">Publique cuadrantes de turnos en Nextcloud sin hojas de cálculo, con conflictos comprobados antes de publicar.</summary>
-	<summary lang="nl">Publiceer dienstroosters in je Nextcloud en controleer conflicten vóór het publiceren.</summary>
-	<summary lang="it">Pubblicazione dei turni in Nextcloud senza caos da foglio di calcolo, con conflitti verificati prima della pubblicazione.</summary>
-	<summary lang="pl">Publikowanie grafików dyżurów w Nextcloud bez chaosu arkuszy kalkulacyjnych, z konfliktami sprawdzanymi przed publikacją.</summary>
-	<summary lang="sv">Publicera tjänstgöringsscheman i din Nextcloud, utan kalkylarkkaos och med konfliktskydd innan du publicerar.</summary>
-	<summary lang="nb">Publiser vaktplaner i din Nextcloud uten regnearkkaos, med konflikter sjekket før du publiserer.</summary>
-	<summary lang="pt">Publique escalas de serviço no seu Nextcloud, sem o caos das folhas de cálculo e com conflitos verificados antes da publicação.</summary>
 	<description lang="fr"><![CDATA[
 # Gardes planifiées, conflits repérés, plannings publiés avec piste d’audit
 
@@ -290,7 +291,7 @@ Webbappen är kostnadsfri, utan licensavgift (AGPL-3.0-or-later).
 - **Ett flöde som alla förstår.** Öppen, publicerad, stängd (med återöppning). Konfliktrösklar fryses när perioden skapas.
 - **Fyll på snabbare.** Rutnät och lista medarbetare gånger dag, tjänstgöringsmallar, massfyllning och utskrivbart schema med integritetshash.
 - **Självservice för medarbetare.** Mitt schema, frånvaro, bekräfta, ansök om öppna pass, bytesförfrågningar och personligt iCal-flöde.
-- **Bevisa vad som planerades.** Ögonblicksbilder med hashkedja, periodens revisionskedja, Aktivitet och Aviseringar.
+- **Bevisa vad som schemalades.** Ögonblicksbilder med hashkedja, periodens revisionskedja, Aktivitet och Aviseringar.
 - **Håll dig avgränsad.** Roller planerare mot medarbetare, valfritt platsområde och valfria företag eller arbetsytor.
 - **Valfri ArbeitszeitCheck.** Spegla frånvaro för konflikkontroller (av tills du aktiverar den. DutyCheck skriver aldrig tillbaka).
 
@@ -501,13 +502,37 @@ DutyCheck создаёт графики дежурств в вашем собс�
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL или PostgreSQL
 ]]></description>
+	<description lang="pt-br"><![CDATA[# Planeje turnos, encontre conflitos e publique escalas com trilha de auditoria
 
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/01.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/02.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/03.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/04.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/05.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/06.png</screenshot>
+Com o DutyCheck, você monta escalas de plantão dentro do seu Nextcloud auto-hospedado. Abra um período de planejamento, distribua as pessoas entre os locais e veja, já durante a edição, os bloqueios que impedem e os avisos que apenas alertam. Em seguida, publique a escala, feche o período e mantenha um instantâneo para responder depois a perguntas sobre quem estava de plantão.
+
+Use o aplicativo web sem custo. Não há taxa de licença (AGPL-3.0-or-later).
+
+## Por que as equipes instalam
+
+- **Editar com mais segurança**: sobreposições, falta de pessoal, intervalos curtos e totais do período aparecem antes da publicação
+- **Um fluxo que todos entendem**: aberto, publicado e depois fechado, com opção de reabrir. Os limites de conflito ficam congelados quando o período é criado
+- **Preencher mais rápido**: grade e lista de funcionário por dia, modelos de turno, preenchimento em massa e escala para impressão com hash de integridade
+- **Autoatendimento da equipe**: minha escala, ausências, confirmação de ciência, assumir turnos abertos, pedidos de troca e feed iCal por pessoa
+- **Comprovar o que foi planejado**: instantâneos com cadeia de hash, trilha de auditoria do período, Atividade e Notificações
+- **Manter o escopo sob controle**: funções de planejador e de funcionário, escopo de local opcional e empresas ou espaços de trabalho opcionais
+- **Integração opcional com o ArbeitszeitCheck**: espelhar ausências para as verificações de conflito. Fica desligada até você ativar. O DutyCheck nunca grava de volta
+
+## Limites claros
+
+- A exportação CSV de RH traz minutos, não salários.
+- Registros de auditoria são apenas acrescentados.
+- As verificações de conflito seguem a ArbZG e são configuráveis. Não substituem uma certificação jurídica.
+- Bancos de dados declarados: MySQL e PostgreSQL.
+
+## Seu feedback é bem-vindo
+
+Melhoramos este aplicativo com uso real. Relatórios de erros, pontos ásperos e ideias ajudam. Abra uma Issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues) ou escreva para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL]]></description>
+
 	<version>0.3.21</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
@@ -517,26 +542,44 @@ DutyCheck создаёт графики дежурств в вашем собс�
 	<website>https://nextcloud.software-by-design.de</website>
 	<bugs>https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck/issues</bugs>
 	<repository>https://github.com/aSoftwareByDesignRepository/nextcloud-dutycheck.git</repository>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/01.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/02.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/03.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/04.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/05.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-dutycheck/refs/heads/master/screenshots/appstore/06.png</screenshot>
 	<donation type="other" title="Software by Design">https://nextcloud.software-by-design.de/</donation>
 	<dependencies>
-		<nextcloud min-version="32" max-version="35"/>
 		<php min-version="8.2" max-version="8.5"/>
-		<!-- Required under <dependencies>: MigrationService reads these for schema naming checks -->
 		<database>mysql</database>
+		<!-- Required under <dependencies>: MigrationService reads these for schema naming checks -->
 		<database>pgsql</database>
-	</dependencies>
-	<release>
-		<databases>
-			<database>mysql</database>
-			<database>pgsql</database>
-		</databases>
-	</release>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
 	<background-jobs>
 		<job>OCA\DutyCheck\BackgroundJob\ArbeitszeitCheckMirrorReconcileJob</job>
 		<job>OCA\DutyCheck\BackgroundJob\PushQuietQueueDrainJob</job>
 		<job>OCA\DutyCheck\BackgroundJob\ConflictDirtyRematerializeJob</job>
 	</background-jobs>
-	<commands>
+	<repair-steps>
+		<pre-migration>
+			<step>OCA\DutyCheck\Repair\VerifyDeployedTree</step>
+			<step>OCA\DutyCheck\Repair\BackupBeforeUpdate</step>
+		</pre-migration>
+<post-migration>
+			<step>OCA\DutyCheck\Repair\EnsureDutyCheckSchema</step>
+			<step>OCA\DutyCheck\Repair\EnsureAgentTables</step>
+		</post-migration>
+		<install>
+			<step>OCA\DutyCheck\Repair\EnsureDutyCheckSchema</step>
+			<step>OCA\DutyCheck\Repair\EnsureAgentTables</step>
+		</install>
+		<uninstall>
+			<step>OCA\DutyCheck\Repair\UninstallDropTables</step>
+			<step>OCA\DutyCheck\Repair\UninstallAgentTables</step>
+		</uninstall>
+		</repair-steps>
+<commands>
 		<command>OCA\DutyCheck\Command\UpgradeBackupCommand</command>
 		<command>OCA\DutyCheck\Command\ReconcileArbeitszeitCheckMirrorCommand</command>
 		<command>OCA\DutyCheck\Command\SeedMobileDemoCommand</command>
@@ -552,22 +595,4 @@ DutyCheck создаёт графики дежурств в вашем собс�
 			<provider>OCA\DutyCheck\Activity\Provider</provider>
 		</providers>
 	</activity>
-	<repair-steps>
-		<install>
-			<step>OCA\DutyCheck\Repair\EnsureDutyCheckSchema</step>
-			<step>OCA\DutyCheck\Repair\EnsureAgentTables</step>
-		</install>
-		<post-migration>
-			<step>OCA\DutyCheck\Repair\EnsureDutyCheckSchema</step>
-			<step>OCA\DutyCheck\Repair\EnsureAgentTables</step>
-		</post-migration>
-		<uninstall>
-			<step>OCA\DutyCheck\Repair\UninstallDropTables</step>
-			<step>OCA\DutyCheck\Repair\UninstallAgentTables</step>
-		</uninstall>
-		<pre-migration>
-			<step>OCA\DutyCheck\Repair\VerifyDeployedTree</step>
-			<step>OCA\DutyCheck\Repair\BackupBeforeUpdate</step>
-		</pre-migration>
-</repair-steps>
-</info>
+	</info>
