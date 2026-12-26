@@ -46,6 +46,9 @@ final class UninstallDropTables implements IRepairStep
 	 */
 	public const TABLES = [
 		'dc_absences',
+		'dc_agent_audit',
+		'dc_agent_tokens',
+		'dc_agent_webhooks',
 		'dc_api_rate_limits',
 		'dc_assignments',
 		'dc_at_absence_mirror',

@@ -37,6 +37,9 @@ final class UpgradeBackupCatalog
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
 		'dc_absences',
+		'dc_agent_audit',
+		'dc_agent_tokens',
+		'dc_agent_webhooks',
 		'dc_api_rate_limits',
 		'dc_assignments',
 		'dc_at_absence_mirror',
@@ -74,6 +77,9 @@ final class UpgradeBackupCatalog
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
 		'dc_absences',
+		'dc_agent_audit',
+		'dc_agent_tokens',
+		'dc_agent_webhooks',
 		'dc_api_rate_limits',
 		'dc_assignments',
 		'dc_at_absence_mirror',
