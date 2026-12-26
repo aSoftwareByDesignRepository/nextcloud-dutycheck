@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\DutyCheck\Tests\Unit\Service;
 
 use OCA\DutyCheck\Exception\UpgradeBackupException;
-use OCA\DutyCheck\Migration\DutyCheckTableCatalog;
 use OCA\DutyCheck\Service\UpgradeBackupCatalog;
 use OCA\DutyCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
