@@ -1,0 +1,559 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\DutyCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\DutyCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Dead catch \- OCA\\DutyCheck\\Agent\\AgentException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Agent/DutyCheckAgentSeatGate.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\DutyCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 9 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\ConfigTransfer\\TransferHooks\:\:decodePolicy\(\) has parameter \$kv with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\ConfigTransfer\\TransferHooks\:\:settingsSectionForKey\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\DutyCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\DutyCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/LicenseController.php
+
+		-
+			message: '#^Parameter \#2 \$rows of method OCA\\DutyCheck\\Controller\\MobileController\:\:enrichRosterWithPlanWeek\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileController.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Controller\\PageController\:\:page\(\) has parameter \$extra with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''snapshotHash'' on array\{period\: array\<string, mixed\>, assignments\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Offset ''snapshotKind'' on array\{period\: array\<string, mixed\>, assignments\: list\<array\<string, mixed\>\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#2 \$locationIds of method OCA\\DutyCheck\\Service\\PlannerLocationScopeService\:\:setScope\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/RosterApiController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Call to an undefined method object\:\:hasTable\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Integration\\ArbeitszeitCheckIntegrationService\:\:writeAudit\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Integration/ArbeitszeitCheckIntegrationService.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Integration/ArbeitszeitCheckIntegrationService.php
+
+		-
+			message: '#^Comparison operation "\<" between 39 and 16 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: lib/Integration/IntegrationSyncRateLimiter.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Integration/IntegrationSyncRateLimiter.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Dty2Codec.php
+
+		-
+			message: '#^Constant OCA\\DutyCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\DutyCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Cannot access offset 1 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Service/ApiRateLimitService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: lib/Service/MobileDemoSeedService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\PeerRosterService\:\:loadLocation\(\) should return array\{id\: int, name\: string, company_id\?\: int\|null\} but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/PeerRosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\PeriodLockService\:\:fetchLock\(\) should return array\{period_id\: int\|string, lock_kind\: string, holder\: string, acquired_at\: string, expires_at\: string\}\|null but returns array\<string, mixed\>\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/PeriodLockService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/PlannerLocationScopeService.php
+
+		-
+			message: '#^Dead catch \- Throwable is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Service/PushQuietHoursService.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<min, 0\> and 0 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:absoluteRangesOverlap\(\) has parameter \$a with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:absoluteRangesOverlap\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:assertNoAbsenceOverlapForStatus\(\) has parameter \$statuses with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:canonicalizeJson\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:computePublishReadinessFromConflicts\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:countAll\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:createAbsence\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:createEmployee\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:createLocation\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:createMyAbsence\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:isAssocArray\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:ksortRecursive\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:listConflictsForRosterRead\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:minutesBetweenRanges\(\) has parameter \$a with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:minutesBetweenRanges\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:normalizePeriod\(\) has parameter \$r with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:rangesOverlap\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:resolveDisplayNameFromPayload\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:rosterExportBundle\(\) should return array\{period\: array\<string, mixed\>, assignments\: list\<array\<string, mixed\>\>\} but returns array\{period\: array, assignments\: array, snapshotHash\: string\|null, snapshotKind\: string\|null, snapshotId\: int\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:updateEmployee\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:updateLocation\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:validateDescription\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RosterService\:\:writeAuditEvent\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\<array\{id\: int, employeeId\: int, employeeName\: string, userId\: string\|null, locationId\: int, locationName\: string, dutyDate\: string, startTime\: string, \.\.\.\}\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#1 \$assignments of method OCA\\DutyCheck\\Service\\RosterService\:\:appendTckMissedRoundConflicts\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#2 \$acknowledgements of method OCA\\DutyCheck\\Service\\RosterService\:\:assertAcknowledgedSoftConflicts\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#2 \$computed of method OCA\\DutyCheck\\Service\\RosterService\:\:materializeConflicts\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#2 \$periods of method OCA\\DutyCheck\\Service\\RosterService\:\:resolveRosterPeriodSelection\(\) expects list\<array\<string, mixed\>\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Parameter \#4 \$dutyStatuses of method OCA\\DutyCheck\\Service\\RosterService\:\:assertNoImportedAbsenceOverlap\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Service/RosterService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RotationAnchorService\:\:assertCycleWeeksAllowed\(\) has parameter \$allowed with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RotationAnchorService.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: lib/Service/RotationPatternService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\RotationSuggestService\:\:buildPlan\(\) should return array\{periodId\: int, created\: int, skipped_existing\: int, skipped_absence\: int, skipped_blackout\: int, skipped_no_pattern\: int, skipped_no_location\: int, skipped_location_mismatch\: int, \.\.\.\} but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RotationSuggestService.php
+
+		-
+			message: '#^Parameter \#1 \$cells of method OCA\\DutyCheck\\Service\\RosterService\:\:qualificationConflictsForCells\(\) expects list\<array\{employeeId\: int, locationId\: int, dutyDate\: string\}\>, array\<array\{employeeId\: int, locationId\: int, dutyDate\: string\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RotationSuggestService.php
+
+		-
+			message: '#^Match arm comparison between ''push_quiet_hours_end'' and ''push_quiet_hours_end'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: lib/Service/SelfServiceSettingsService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\SelfServiceSettingsService\:\:writeStored\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/SelfServiceSettingsService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\SollDiagnosticsService\:\:diagnose\(\) should return array\{employeeId\: int, ncUserId\: string\|null, companyId\: int, basis\: string, requiredNetMinutes\: int\|null, weekIndex\: int\|null, weekLabel\: string\|null, peerVisibility\: bool, \.\.\.\} but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Service/SollDiagnosticsService.php
+
+		-
+			message: '#^Class OCA\\TourCheck\\Public\\RoundLinkReadFacade not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/TckRoundLinkService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\TodayBoardService\:\:loadLocation\(\) should return array\{id\: int, name\: string, company_id\?\: int\|null\} but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/TodayBoardService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\DutyCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
