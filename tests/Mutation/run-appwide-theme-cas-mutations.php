@@ -57,7 +57,7 @@ if (run_unit_tests($appRoot, $phpunit) !== 0) {
 
 $mutations = [
 	'muted_reverts_to_transparent_mix' => [
-		'file' => $css,
+		'file' => $appRoot . '/css/common/tokens.css',
 		'from' => "--dc-muted: var(\n\t\t--color-text-maxcontrast,\n\t\tcolor-mix(in srgb, var(--color-main-text, #1d1d1d) 67%, var(--color-main-background, #fff))\n\t);",
 		'to' => "--dc-muted: color-mix(in srgb, var(--color-main-text, #1d1d1d) 72%, transparent);",
 	],
