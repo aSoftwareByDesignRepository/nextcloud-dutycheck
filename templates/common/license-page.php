@@ -305,7 +305,7 @@ if (!is_string($i18nJson)) {
 	<?php endif; ?>
 
 	<?php if (!$hasLicense): ?>
-	<aside class="dc-license-callout dc-license-callout--info dc-license-no-key-callout" role="region" aria-labelledby="dc-license-no-key-title">
+	<aside class="dc-license-callout dc-license-callout--info dc-license-no-key-callout" role="status" aria-live="polite" aria-labelledby="dc-license-no-key-title">
 		<div class="dc-license-callout__body">
 			<h2 id="dc-license-no-key-title" class="dc-license-callout__title"><?php p($l->t('No license yet')); ?></h2>
 			<p class="dc-license-callout__text"><?php p($l->t('Paste your %1$s license key below to unlock %2$s. The web app stays free.', [$productCode, $companionText])); ?></p>
@@ -437,7 +437,7 @@ if (!is_string($i18nJson)) {
 				</div>
 			</dl>
 			<?php if ($expiresSoon && $isActive): ?>
-			<aside class="dc-license-callout dc-license-callout--warning dc-license-expiry-callout" role="note">
+			<aside class="dc-license-callout dc-license-callout--warning dc-license-expiry-callout" role="alert">
 				<div class="dc-license-callout__body">
 					<p class="dc-license-callout__title"><?php p($l->t('License expires soon')); ?></p>
 					<p class="dc-license-callout__text"><?php p($l->t('Your license expires within 30 days. Contact your vendor to renew.')); ?></p>
