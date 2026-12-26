@@ -20,10 +20,19 @@ log() { printf '==> %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 mint_app_password() {
+# argus SF-01: revoke app-passwords minted by this run
+__apx_ids() { docker compose -f /home/alex/Development/nextcloud-dev/nextcloud/docker-compose.yml exec -T -u www-data nextcloud php occ user:auth-tokens:list "$1" 2>/dev/null | sed -n 's/^| *\([0-9][0-9]*\) *|.*/\1/p'; }
+__APX_PRE="$(for u in admin; do __apx_ids "$u"; done)"
+__apx_clean() { for u in admin; do for id in $(__apx_ids "$u"); do echo "$__APX_PRE" | grep -qx "$id" || docker compose -f /home/alex/Development/nextcloud-dev/nextcloud/docker-compose.yml exec -T -u www-data nextcloud php occ user:auth-tokens:delete "$u" "$id" >/dev/null 2>&1; done; done; }
+trap __apx_clean EXIT
+
   export OC_PASS="$PASS_LOGIN"
   "${COMPOSE[@]}" exec -T -e OC_PASS nextcloud \
     php occ user:resetpassword --password-from-env "$USER" >/dev/null
   "${COMPOSE[@]}" exec -T -e OC_PASS nextcloud bash -lc \
+
+
+
     "php occ user:auth-tokens:add -n --password-from-env --name=xlayer-${RUN_ID} ${USER} 2>&1" \
     | sed -n '/app password:/{n;p;}' | tr -d '\r '
 }
