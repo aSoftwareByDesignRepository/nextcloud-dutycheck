@@ -227,7 +227,7 @@ OC.L10N.register(
 	"Availability" : "Disponibilidade",
 	"Available for new assignments." : "Disponível para novas atribuições.",
 	"Back" : "Voltar",
-	"Back to Nextcloud" : "Voltar para Nextcloud",
+	"Back to %s" : "Voltar para %s",
 	"Back to roster" : "Voltar à escala",
 	"Bereitschaft" : "Sobreaviso",
 	"Big switches first. Open “More options” only if you need swap rules or quiet-hour times." : "Primeiro os interruptores principais. Abra “Mais opções” só para regras de troca ou horários de silêncio.",

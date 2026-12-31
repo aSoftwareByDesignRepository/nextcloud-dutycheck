@@ -226,7 +226,7 @@
 		"Availability": "Müsaitlik",
 		"Available for new assignments.": "Yeni atamalara açık.",
 		"Back": "Geri",
-		"Back to Nextcloud": "Nextcloud'a dön",
+		"Back to %s": "%s'a dön",
 		"Back to roster": "Çizelgeye dön",
 		"Bereitschaft": "Hazır bekleme",
 		"Big switches first. Open “More options” only if you need swap rules or quiet-hour times.": "Önce büyük anahtarlar. “Diğer seçenekler”i yalnızca takas kurallarına veya sessiz saat zamanlarına ihtiyacınız varsa açın.",

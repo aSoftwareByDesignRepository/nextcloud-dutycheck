@@ -227,7 +227,7 @@ OC.L10N.register(
 	"Availability" : "可用性",
 	"Available for new assignments." : "可用於新分配。",
 	"Back" : "返回",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 %s",
 	"Back to roster" : "返回排班表",
 	"Bereitschaft" : "值守（Bereitschaft）",
 	"Big switches first. Open “More options” only if you need swap rules or quiet-hour times." : "先用大開關。僅在需要換班規則或靜默時段時開啟“更多選項”。",

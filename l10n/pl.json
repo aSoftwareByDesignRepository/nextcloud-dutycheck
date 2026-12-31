@@ -227,7 +227,7 @@
 		"Availability": "Dostępność",
 		"Available for new assignments.": "Dostępne dla nowych zadań.",
 		"Back": "Wstecz",
-		"Back to Nextcloud": "Powrót do Nextcloud",
+		"Back to %s": "Powrót do %s",
 		"Back to roster": "Wróć do grafiku",
 		"Bereitschaft": "Dyżur",
 		"Big switches first. Open “More options” only if you need swap rules or quiet-hour times.": "Najpierw główne przełączniki. „Więcej opcji” tylko przy regułach zamian lub godzinach ciszy.",

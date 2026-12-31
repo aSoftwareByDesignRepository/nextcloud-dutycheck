@@ -227,7 +227,7 @@
 		"Availability": "Tilgjengelighet",
 		"Available for new assignments.": "Tilgjengelig for nye oppdrag.",
 		"Back": "Tilbake",
-		"Back to Nextcloud": "Tilbake til Nextcloud",
+		"Back to %s": "Tilbake til %s",
 		"Back to roster": "Tilbake til vaktplan",
 		"Bereitschaft": "Beredskapsvakt",
 		"Big switches first. Open “More options” only if you need swap rules or quiet-hour times.": "Store brytere først. Åpne «Flere alternativer» bare for bytteregler eller stilletider.",

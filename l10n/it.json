@@ -227,7 +227,7 @@
 		"Availability": "Disponibilità",
 		"Available for new assignments.": "Disponibile per nuovi incarichi.",
 		"Back": "Indietro",
-		"Back to Nextcloud": "Torniamo a Nextcloud",
+		"Back to %s": "Torniamo a %s",
 		"Back to roster": "Torna ai turni",
 		"Bereitschaft": "Reperibilità",
 		"Big switches first. Open “More options” only if you need swap rules or quiet-hour times.": "Prima i grandi interruttori. Aprire «Altre opzioni» solo per regole di scambio o orari di quiete.",

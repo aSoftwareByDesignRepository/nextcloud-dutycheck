@@ -30,6 +30,7 @@ use OCA\DutyCheck\Service\ApiRateLimitService;
 use OCA\DutyCheck\Service\ConflictPolicyService;
 use OCA\DutyCheck\Service\CsrfTokenValidator;
 use OCA\DutyCheck\Service\IconCatalog;
+use OCA\DutyCheck\Service\InstanceBrandService;
 use OCA\DutyCheck\Service\LicenseService;
 use OCA\DutyCheck\Service\LocaleFormatService;
 use OCA\DutyCheck\Service\MobileGateService;
@@ -91,6 +92,9 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\IUserSession::class),
 			);
 		});
+		$context->registerService(InstanceBrandService::class, function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->query(\OCP\IConfig::class));
+		});
 		$context->registerService(AppAccessMiddleware::class, function ($c): AppAccessMiddleware {
 			return new AppAccessMiddleware(
 				$c->query(\OCP\IUserSession::class),
@@ -98,6 +102,7 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\IRequest::class),
 				$c->query(\OCP\IURLGenerator::class),
 				$c->query(\OCP\L10N\IFactory::class),
+				$c->query(InstanceBrandService::class),
 			);
 		});
 		$context->registerService(LocaleFormatService::class, function ($c): LocaleFormatService {
