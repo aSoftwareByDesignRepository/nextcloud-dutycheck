@@ -227,7 +227,7 @@ OC.L10N.register(
 	"Availability" : "Доступность",
 	"Available for new assignments." : "Доступен для новых назначений.",
 	"Back" : "Назад",
-	"Back to Nextcloud" : "Назад в Nextcloud",
+	"Back to %s" : "Назад в %s",
 	"Back to roster" : "К графику",
 	"Bereitschaft" : "Bereitschaft",
 	"Big switches first. Open “More options” only if you need swap rules or quiet-hour times." : "Сначала большие переключатели. Открывайте «Ещё опции», только если нужны правила обмена или тихие часы.",

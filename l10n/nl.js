@@ -227,7 +227,7 @@ OC.L10N.register(
 	"Availability" : "Beschikbaarheid",
 	"Available for new assignments." : "Beschikbaar voor nieuwe opdrachten.",
 	"Back" : "Terug",
-	"Back to Nextcloud" : "Terug naar Nextcloud",
+	"Back to %s" : "Terug naar %s",
 	"Back to roster" : "Terug naar het rooster",
 	"Bereitschaft" : "Beschikbaarheidsdienst",
 	"Big switches first. Open “More options” only if you need swap rules or quiet-hour times." : "Eerst de grote schakelaars. Open „Meer opties“ alleen voor ruilregels of stille uren.",

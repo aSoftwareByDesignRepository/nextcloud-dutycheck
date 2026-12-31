@@ -16,6 +16,8 @@ use OCA\DutyCheck\Service\IconCatalog;
 $message = (string) ($_['message'] ?? $l->t('You are not allowed to use DutyCheck right now.'));
 $hint = (string) ($_['hint'] ?? $l->t('If you believe this is a mistake, contact your DutyCheck administrator and ask to be granted a planner or employee role.'));
 $homeUrl = (string) ($_['homeUrl'] ?? '/');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 ?>
 <div id="app-content" class="dc-app dc-app--access-denied">
 	<a class="dc-skip-link" href="#dc-denied-main"><?php p($l->t('Skip to main content')); ?></a>
@@ -30,7 +32,7 @@ $homeUrl = (string) ($_['homeUrl'] ?? '/');
 				<?php p($hint); ?>
 			</p>
 			<a class="button primary" href="<?php p($homeUrl); ?>">
-				<?php p($l->t('Back to Nextcloud')); ?>
+				<?php p($homeLabel); ?>
 			</a>
 		</section>
 	</div>

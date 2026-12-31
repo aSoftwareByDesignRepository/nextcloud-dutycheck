@@ -8,6 +8,7 @@ use OCA\DutyCheck\AppInfo\Application;
 use OCA\DutyCheck\Integration\IArbeitszeitCheckIntegration;
 use OCA\DutyCheck\Service\AccessControlService;
 use OCA\DutyCheck\Service\CompanyService;
+use OCA\DutyCheck\Service\InstanceBrandService;
 use OCA\DutyCheck\Service\LicenseService;
 use OCA\DutyCheck\Service\LocaleFormatService;
 use OCA\DutyCheck\Service\RosterService;
@@ -43,8 +44,14 @@ class PageController extends Controller
 		private \OCA\DutyCheck\ConfigTransfer\TransferReceiptStore $transferReceipts,
 		private ?SelfServiceSettingsService $selfService = null,
 		private ?\OCA\DutyCheck\Agent\AgentSettingsPayload $agentSettings = null,
+		private ?InstanceBrandService $instanceBrand = null,
 	) {
 		parent::__construct($appName, $request);
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	#[NoAdminRequired]
@@ -101,6 +108,8 @@ class PageController extends Controller
 			'message' => $l->t('You are not enrolled in DutyCheck yet.'),
 			'hint' => $l->t('Ask a DutyCheck administrator to link your account as an employee or assign you a planner role before you can use rosters and absences.'),
 			'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+			'homeLabel' => $l->t('Back to %s', [$this->brandName()]),
+			'instanceName' => $this->brandName(),
 		]);
 	}
 

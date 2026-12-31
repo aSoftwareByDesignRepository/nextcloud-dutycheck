@@ -227,7 +227,7 @@
 		"Availability": "Tillgänglighet",
 		"Available for new assignments.": "Tillgänglig för nya uppdrag.",
 		"Back": "Tillbaka",
-		"Back to Nextcloud": "Tillbaka till Nextcloud",
+		"Back to %s": "Tillbaka till %s",
 		"Back to roster": "Tillbaka till schema",
 		"Bereitschaft": "Beredskapstjänst",
 		"Big switches first. Open “More options” only if you need swap rules or quiet-hour times.": "Börja med de viktigaste reglagen. Öppna ”Fler alternativ” bara om du behöver bytesregler eller tysta tider.",
